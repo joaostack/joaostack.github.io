@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JARVIS // skill - joaostack</title>
+<title>J.A.R.V.I.S</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:#0a0a0a;color:#c8e6c9;font:15px/1.6 "Courier New",Courier,monospace;min-height:100vh}
@@ -57,7 +57,7 @@ footer{margin-top:4rem;padding-top:1.2rem;border-top:1px solid #1b3a1b;font-size
 <section class="hero">
   <p style="font-size:12px;opacity:.55;letter-spacing:1px">// personal intelligence layer · v1.0</p>
   <h1>Seu parceiro<br><em>técnico.</em></h1>
-  <p class="lead">Uma skill para transformar intenção em execução. Desenvolvimento, automação e segurança defensiva com a precisão de um sistema JARVIS simples, direto e humano.</p>
+  <p class="lead">Uma skill para transformar intenção em execução. Desenvolvimento, automação e segurança defensiva com a precisão de um sistema JARVIS, simples, direto e humano.</p>
   <a class="btn" href="#instalacao">ativar sistema →</a>
   <a class="btn ghost" href="Jarvis/SOUL.md" download="SOUL.md">baixar skill ↓</a>
   <p class="tag">✓ open source · sem dependências · pronto para usar</p>
@@ -96,9 +96,7 @@ footer{margin-top:4rem;padding-top:1.2rem;border-top:1px solid #1b3a1b;font-size
       <p><i>02</i> $ cp -r Jarvis/* ./skills/jarvis/</p>
       <p><i>03</i> $ load <strong>./skills/jarvis/SOUL.md</strong></p>
       <p class="ok">[JARVIS ACTIVATED] sistema pronto.</p>
-      <button id="copyButton" class="copy-btn" data-copy="mkdir -p ./skills/jarvis
-cp -r Jarvis/* ./skills/jarvis/
-# depois carregue: ./skills/jarvis/SOUL.md"><span>⧉</span> copiar comando</button>
+      <button id="copyButton" class="copy-btn"><span>⧉</span> copiar prompt</button>
     </div>
   </div>
 </section>
@@ -110,24 +108,35 @@ cp -r Jarvis/* ./skills/jarvis/
 
 </div>
 
-<div id="toast" class="toast">comando copiado</div>
+<div id="toast" class="toast">prompt copiado</div>
 
 <script>
 const copyButton = document.querySelector('#copyButton');
 const toast = document.querySelector('#toast');
 
 copyButton?.addEventListener('click', async () => {
-  const value = copyButton.dataset.copy;
   try {
-    await navigator.clipboard.writeText(value);
+    const res = await fetch('Jarvis/SOUL.md');
+    if (!res.ok) throw new Error('arquivo não encontrado');
+    
+    const text = await res.text();
+    await navigator.clipboard.writeText(text);
+    
+    toast.textContent = 'prompt copiado';
     toast.classList.add('show');
-    copyButton.innerHTML = '<span>✓</span> comando copiado';
+    copyButton.innerHTML = '<span>✓</span> prompt copiado';
+    
     setTimeout(() => {
       toast.classList.remove('show');
-      copyButton.innerHTML = '<span>⧉</span> copiar comando';
+      copyButton.innerHTML = '<span>⧉</span> copiar prompt';
     }, 2200);
-  } catch {
-    window.prompt('Copie o comando:', value);
+  } catch (err) {
+    toast.textContent = 'erro ao carregar SOUL.md';
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2500);
+    
+    // fallback
+    window.prompt('Não foi possível carregar o arquivo. Cole manualmente se tiver o conteúdo:', '');
   }
 });
 </script>
