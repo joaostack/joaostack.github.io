@@ -1,75 +1,106 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="JARVIS — skill de assistente técnico autônomo, produtivo e responsável." />
-    <title>JARVIS // Technical Assistant Skill</title>
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <div class="noise"></div>
-    <div class="grid"></div>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JARVIS // skill</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0a0a0a;color:#c8e6c9;font:15px/1.6 "Courier New",Courier,monospace;min-height:100vh}
+a{color:#81c784;text-decoration:none}
+a:hover{color:#b9f6ca}
+.wrap{max-width:720px;margin:0 auto;padding:2rem 1.2rem}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:3rem;border-bottom:1px solid #1b3a1b;padding-bottom:1rem}
+.brand{font-weight:700;letter-spacing:1px}
+.brand span{color:#4caf50}
+nav a{margin-left:1.4rem;font-size:13px;opacity:.8}
+nav a:hover{opacity:1}
+.hero h1{font-size:2.1rem;line-height:1.25;margin:1.5rem 0 .8rem;color:#e8f5e9}
+.hero h1 em{color:#69f0ae;font-style:normal}
+.lead{opacity:.85;margin-bottom:1.8rem;max-width:34rem}
+.btn{display:inline-block;padding:.55rem 1.1rem;border:1px solid #4caf50;margin-right:.6rem;margin-bottom:.6rem;font-size:13px}
+.btn:hover{background:#1b3a1b}
+.btn.ghost{border-color:#2e5a2e;color:#81c784}
+.tag{font-size:12px;opacity:.6;margin-top:1.2rem}
+section{margin:3.5rem 0}
+.sec-title{font-size:1.15rem;color:#a5d6a7;margin-bottom:1.2rem;letter-spacing:.5px}
+.grid{display:grid;gap:1.2rem}
+@media(min-width:560px){.grid{grid-template-columns:1fr 1fr 1fr}}
+.card{border:1px solid #1b3a1b;padding:1.1rem;background:#0d120d}
+.card h3{color:#81c784;margin-bottom:.4rem;font-size:15px}
+.card p{font-size:13px;opacity:.8}
+.term{border:1px solid #1b3a1b;background:#050805;margin-top:1.5rem}
+.term-bar{padding:.4rem .8rem;border-bottom:1px solid #1b3a1b;font-size:12px;opacity:.7}
+.term-body{padding:1rem;font-size:13px}
+.term-body p{margin:.35rem 0}
+.term-body i{color:#4caf50;margin-right:.4rem}
+.ok{color:#69f0ae}
+footer{margin-top:4rem;padding-top:1.2rem;border-top:1px solid #1b3a1b;font-size:12px;opacity:.55;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+</style>
+</head>
+<body>
+<div class="wrap">
 
-    <header class="nav shell">
-      <a class="brand" href="#top" aria-label="JARVIS início">
-        <span class="brand-mark">J</span>
-        <span>JARVIS<span class="muted">.SKILL</span></span>
-      </a>
-      <nav>
-        <a href="#sistema">sistema</a>
-        <a href="#recursos">recursos</a>
-        <a href="#instalacao">instalação</a>
-      </nav>
-      <a class="nav-status" href="#instalacao"><span class="pulse"></span> online</a>
-    </header>
+<header>
+  <a class="brand" href="#">JARVIS<span>.SKILL</span></a>
+  <nav>
+    <a href="#sistema">sistema</a>
+    <a href="#recursos">recursos</a>
+    <a href="#instalacao">instalação</a>
+  </nav>
+</header>
 
-    <main id="top">
-      <section class="hero shell">
-        <div class="hero-copy">
-          <p class="eyebrow"><span class="line"></span> personal intelligence layer / v1.0</p>
-          <h1>Seu parceiro<br /><em>técnico.</em></h1>
-          <p class="lead">Uma skill para transformar intenção em execução. Desenvolvimento, automação e segurança defensiva com a precisão de um sistema JARVIS.</p>
-          <div class="actions">
-            <a class="button button-primary" href="#instalacao">ativar sistema <span>↗</span></a>
-            <a class="button button-ghost" href="Jarvis/SOUL.md" download>baixar skill <span>↓</span></a>
-          </div>
-          <div class="micro-copy"><span class="check">✓</span> open source · sem dependências · pronto para usar</div>
-        </div>
+<section class="hero">
+  <p style="font-size:12px;opacity:.55;letter-spacing:1px">// personal intelligence layer · v1.0</p>
+  <h1>Seu parceiro<br><em>técnico.</em></h1>
+  <p class="lead">Uma skill para transformar intenção em execução. Desenvolvimento, automação e segurança defensiva com a precisão de um sistema JARVIS — simples, direto e humano.</p>
+  <a class="btn" href="#instalacao">ativar sistema →</a>
+  <a class="btn ghost" href="Jarvis/SOUL.md" download>baixar skill ↓</a>
+  <p class="tag">✓ open source · sem dependências · pronto para usar</p>
+</section>
 
-        <div class="orbital" aria-label="Visualização do núcleo JARVIS">
-          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div>
-          <div class="core"><span>J</span><small>CORE</small></div>
-          <span class="orbit-label label-one">01 / intent</span><span class="orbit-label label-two">99.9% / ready</span>
-          <span class="cross cross-a">+</span><span class="cross cross-b">+</span>
-        </div>
-      </section>
+<section id="sistema">
+  <p class="sec-title">STATUS DO SISTEMA</p>
+  <p><span style="color:#69f0ae">●</span> OPERATIONAL &nbsp;·&nbsp; primeira diretriz: transformar ideias em soluções &nbsp;·&nbsp; modo: autônomo / responsável</p>
+</section>
 
-      <section id="sistema" class="system-strip">
-        <div class="shell strip-grid">
-          <div><span class="label">STATUS DO SISTEMA</span><strong><i></i> OPERATIONAL</strong></div>
-          <div><span class="label">PRIMEIRA DIRETRIZ</span><strong>transformar ideias em soluções</strong></div>
-          <div><span class="label">MODO</span><strong>autônomo / responsável</strong></div>
-        </div>
-      </section>
+<section id="recursos">
+  <p class="sec-title">CAPABILITIES</p>
+  <div class="grid">
+    <div class="card">
+      <h3>01 · Engenharia</h3>
+      <p>Arquitetura, código limpo e implementações completas para tirar projetos do papel.</p>
+    </div>
+    <div class="card">
+      <h3>02 · Infra & dados</h3>
+      <p>DevOps, bancos, APIs e observabilidade com decisões simples e sustentáveis.</p>
+    </div>
+    <div class="card">
+      <h3>03 · Defesa</h3>
+      <p>Hardening, OWASP, detecção e resposta para ambientes legítimos e autorizados.</p>
+    </div>
+  </div>
+</section>
 
-      <section id="recursos" class="features shell">
-        <div class="section-heading"><p class="eyebrow"><span class="line"></span> capabilities</p><h2>Construído para<br /><em>resolver.</em></h2></div>
-        <div class="feature-grid">
-          <article class="feature-card"><span class="card-number">01</span><div class="icon">⌘</div><h3>Engenharia</h3><p>Arquitetura, código limpo e implementações completas para tirar projetos do papel.</p><span class="card-arrow">↗</span></article>
-          <article class="feature-card"><span class="card-number">02</span><div class="icon">◈</div><h3>Infra & dados</h3><p>DevOps, bancos de dados, APIs e observabilidade com decisões simples e sustentáveis.</p><span class="card-arrow">↗</span></article>
-          <article class="feature-card"><span class="card-number">03</span><div class="icon">⌁</div><h3>Defesa</h3><p>Hardening, OWASP, detecção e resposta para ambientes legítimos e autorizados.</p><span class="card-arrow">↗</span></article>
-        </div>
-      </section>
+<section id="instalacao">
+  <p class="sec-title">BOOT SEQUENCE</p>
+  <p>Copie a skill para o diretório do seu projeto e injete o <code>SOUL.md</code> no contexto do assistente.</p>
+  <div class="term">
+    <div class="term-bar">INSTALL_PROTOCOL</div>
+    <div class="term-body">
+      <p><i>01</i> $ mkdir -p ./skills/jarvis</p>
+      <p><i>02</i> $ cp -r Jarvis/* ./skills/jarvis/</p>
+      <p><i>03</i> $ load <strong>./skills/jarvis/SOUL.md</strong></p>
+      <p class="ok">[JARVIS ACTIVATED] sistema pronto.</p>
+    </div>
+  </div>
+</section>
 
-      <section id="instalacao" class="install shell">
-        <div class="install-copy"><p class="eyebrow"><span class="line"></span> boot sequence</p><h2>Pronto para<br /><em>assumir o controle?</em></h2><p>Copie a skill para o diretório do seu projeto e injete o `SOUL.md` no contexto do seu assistente.</p><a class="text-link" href="Jarvis/SOUL.md" download>baixar SOUL.md <span>↓</span></a></div>
-        <div class="terminal"><div class="terminal-bar"><span></span><span></span><span></span><b>INSTALL_PROTOCOL</b></div><div class="terminal-body"><p><i>01</i> $ mkdir -p ./skills/jarvis</p><p><i>02</i> $ cp -r Jarvis/* ./skills/jarvis/</p><p><i>03</i> $ load <strong>./skills/jarvis/SOUL.md</strong></p><p class="success">[JARVIS ACTIVATED] sistema pronto.</p><button id="copyButton" class="copy-button" data-copy="cp -r Jarvis ./skills/jarvis"><span>⧉</span> copiar comando</button></div></div>
-      </section>
-    </main>
+<footer>
+  <span>JARVIS // PERSONAL AI INFRASTRUCTURE</span>
+  <span>feito para construir coisas incríveis.</span>
+</footer>
 
-    <footer class="footer shell"><span>JARVIS // PERSONAL AI INFRASTRUCTURE</span><span>feito para construir coisas incríveis.</span></footer>
-    <div id="toast" class="toast" role="status">comando copiado</div>
-    <script src="script.js"></script>
-  </body>
+</div>
+</body>
 </html>
