@@ -35,6 +35,10 @@ section{margin:3.5rem 0}
 .term-body p{margin:.35rem 0}
 .term-body i{color:#4caf50;margin-right:.4rem}
 .ok{color:#69f0ae}
+.copy-btn{margin-top:1rem;background:transparent;border:1px solid #2e5a2e;color:#81c784;padding:.4rem .9rem;font:inherit;cursor:pointer;font-size:13px}
+.copy-btn:hover{background:#1b3a1b;border-color:#4caf50}
+.toast{position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%) translateY(20px);background:#1b3a1b;color:#b9f6ca;padding:.5rem 1.1rem;font-size:13px;border:1px solid #4caf50;opacity:0;pointer-events:none;transition:all .25s}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 footer{margin-top:4rem;padding-top:1.2rem;border-top:1px solid #1b3a1b;font-size:12px;opacity:.55;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
 </style>
 </head>
@@ -92,6 +96,7 @@ footer{margin-top:4rem;padding-top:1.2rem;border-top:1px solid #1b3a1b;font-size
       <p><i>02</i> $ cp -r Jarvis/* ./skills/jarvis/</p>
       <p><i>03</i> $ load <strong>./skills/jarvis/SOUL.md</strong></p>
       <p class="ok">[JARVIS ACTIVATED] sistema pronto.</p>
+      <button id="copyButton" class="copy-btn" data-copy="cp -r Jarvis ./skills/jarvis"><span>⧉</span> copiar comando</button>
     </div>
   </div>
 </section>
@@ -102,5 +107,27 @@ footer{margin-top:4rem;padding-top:1.2rem;border-top:1px solid #1b3a1b;font-size
 </footer>
 
 </div>
+
+<div id="toast" class="toast">comando copiado</div>
+
+<script>
+const copyButton = document.querySelector('#copyButton');
+const toast = document.querySelector('#toast');
+
+copyButton?.addEventListener('click', async () => {
+  const value = copyButton.dataset.copy;
+  try {
+    await navigator.clipboard.writeText(value);
+    toast.classList.add('show');
+    copyButton.innerHTML = '<span>✓</span> comando copiado';
+    setTimeout(() => {
+      toast.classList.remove('show');
+      copyButton.innerHTML = '<span>⧉</span> copiar comando';
+    }, 2200);
+  } catch {
+    window.prompt('Copie o comando:', value);
+  }
+});
+</script>
 </body>
 </html>
