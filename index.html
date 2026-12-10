@@ -3,149 +3,111 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="JARVIS: prompts práticos para programação, sistemas, produtividade e organização diária.">
-    <meta name="theme-color" content="#080d0e">
-    <title>JARVIS — inteligência prática</title>
+    <meta name="description" content="JARVIS: uma coleção de prompts para IA, programação, sistemas e produtividade.">
+    <meta name="theme-color" content="#f4f0e5">
+    <title>JARVIS — assistente pessoal</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="styles.css">
     <script src="script.js" defer></script>
   </head>
   <body>
-    <div class="ambient-grid" aria-hidden="true"></div>
-    <div class="shell">
+    <div class="page">
       <header class="site-header">
-        <a class="brand" href="#inicio" aria-label="JARVIS, início">
-          <span class="brand-mark" aria-hidden="true">J</span>
-          <span>JARVIS<span class="brand-suffix">.SKILL</span></span>
-        </a>
-        <nav class="site-nav" aria-label="Navegação principal">
-          <a href="#recursos">Recursos</a>
-          <a href="#prompts">Prompts</a>
+        <a class="wordmark" href="#inicio" aria-label="JARVIS, início">JARVIS<span>.SYS</span></a>
+        <nav aria-label="Navegação principal">
+          <a href="#sobre">Sobre</a>
+          <a href="#arquivos">Arquivos</a>
           <a href="#instalacao">Como usar</a>
         </nav>
-        <span class="system-state"><span class="status-dot"></span> Sistema online</span>
+        <span class="system-status"><span aria-hidden="true">●</span> ONLINE</span>
       </header>
 
       <main>
         <section class="hero" id="inicio" aria-labelledby="hero-title">
           <div class="hero-copy">
-            <p class="eyebrow"><span class="eyebrow-line"></span> Inteligência pessoal · versão 1.0</p>
-            <h1 id="hero-title">Menos ruído.<br><em>Mais execução.</em></h1>
-            <p class="lead">Um parceiro técnico para destravar ideias, resolver problemas e organizar o dia — sem conversa robótica nem complicação desnecessária.</p>
-            <div class="hero-actions">
-              <a class="button button-primary" href="#prompts">Explorar prompts <span aria-hidden="true">↘</span></a>
-              <a class="button button-quiet" href="Jarvis/SOUL.md" download>SOUL · ChatGPT e outras IAs <span aria-hidden="true">↓</span></a>
+            <p class="eyebrow">PERSONAL INTELLIGENCE / 01</p>
+            <h1 id="hero-title">Ideias em ordem.<br><span>Sistemas em movimento.</span></h1>
+            <p class="intro">Uma persona de IA direta e prática, com instruções para diferentes assistentes e agentes. Sem painel de nave espacial — só arquivos úteis e prontos para adaptar.</p>
+            <a class="button button-primary" href="#arquivos">Explorar arquivos <span aria-hidden="true">↓</span></a>
+          </div>
+          <aside class="status-card" aria-label="Status do sistema">
+            <div class="status-card-head"><span>SYS.MONITOR</span><span>01—03</span></div>
+            <p><span class="signal">●</span> SYSTEM READY</p>
+            <div class="meter" aria-hidden="true"><span></span></div>
+            <small>THINK CLEARLY / BUILD BETTER</small>
+          </aside>
+        </section>
+
+        <section class="about section" id="sobre" aria-labelledby="about-title">
+          <div class="section-label"><span>01</span> VISÃO GERAL</div>
+          <div class="about-content">
+            <h2 id="about-title">Um assistente.<br><span>Vários contextos.</span></h2>
+            <div class="about-copy">
+              <p>Use a persona geral em conversas com ChatGPT e outras IAs, ou carregue as instruções de agente em ferramentas compatíveis como OpenCode e Hermes.</p>
+              <p>Os arquivos originais ficam em <code>/Jarvis</code>. Uma cópia de cada um está em <code>/prompts</code> para acesso rápido pelo site.</p>
             </div>
-            <p class="micro-copy"><span aria-hidden="true">✓</span> Aberto · sem dependências · pronto para adaptar</p>
           </div>
-          <div class="orbital" aria-hidden="true">
-            <span class="orbit orbit-one"></span>
-            <span class="orbit orbit-two"></span>
-            <span class="orbit orbit-three"></span>
-            <span class="orbit-label label-one">THINK / BUILD</span>
-            <span class="orbit-label label-two">J.A.R.V.I.S</span>
-            <span class="cross cross-one">+</span>
-            <span class="cross cross-two">+</span>
-            <div class="core"><span>J</span><small>ONLINE</small></div>
+          <div class="capabilities" aria-label="Áreas de atuação">
+            <article><span>01 / BUILD</span><h3>Programação</h3><p>Código, arquitetura e depuração.</p></article>
+            <article><span>02 / SYSTEMS</span><h3>Infra &amp; sistemas</h3><p>Linux, automação e operações.</p></article>
+            <article><span>03 / FOCUS</span><h3>Produtividade</h3><p>Prioridades e próximos passos claros.</p></article>
           </div>
         </section>
 
-        <section class="system-strip" aria-label="Estado do sistema">
-          <div class="strip-item">
-            <span class="label">Estado</span>
-            <strong><span class="status-dot"></span> Operacional</strong>
-          </div>
-          <div class="strip-item">
-            <span class="label">Diretriz</span>
-            <strong>Transformar intenção em soluções úteis</strong>
-          </div>
-          <div class="strip-item">
-            <span class="label">Modo</span>
-            <strong>Direto · responsável · adaptável</strong>
-          </div>
-        </section>
-
-        <section class="features section-block" id="recursos" aria-labelledby="features-title">
+        <section class="files section" id="arquivos" aria-labelledby="files-title">
+          <div class="section-label"><span>02</span> PROMPT LIBRARY</div>
           <div class="section-heading">
-            <p class="eyebrow"><span class="eyebrow-line"></span> Capacidades</p>
-            <h2 id="features-title">Pronto para<br><em>entrar em ação.</em></h2>
+            <h2 id="files-title">Escolha seu<br><span>ponto de partida.</span></h2>
+            <p>Baixe o arquivo ou copie o conteúdo para as instruções do seu assistente.</p>
           </div>
-          <div class="feature-grid">
-            <article class="feature-card">
-              <span class="card-number">01 / ENGENHARIA</span>
-              <span class="feature-icon" aria-hidden="true">⌘</span>
-              <h3>Código e sistemas</h3>
-              <p>Investigue falhas, desenhe soluções claras e construa software que dá para manter.</p>
-            </article>
-            <article class="feature-card">
-              <span class="card-number">02 / INFRA &amp; DADOS</span>
-              <span class="feature-icon" aria-hidden="true">⌁</span>
-              <h3>Infraestrutura prática</h3>
-              <p>APIs, automação, bancos e observabilidade com foco no que resolve o problema.</p>
-            </article>
-            <article class="feature-card">
-              <span class="card-number">03 / ORGANIZAÇÃO</span>
-              <span class="feature-icon" aria-hidden="true">◷</span>
-              <h3>Rotina com clareza</h3>
-              <p>Transforme prioridades soltas em próximos passos realistas e fáceis de acompanhar.</p>
-            </article>
-          </div>
-        </section>
-
-        <section class="prompts-section section-block" id="prompts" aria-labelledby="prompts-title">
-          <div class="section-heading">
-            <p class="eyebrow"><span class="eyebrow-line"></span> Arquivos para usar e adaptar</p>
-            <h2 id="prompts-title">Escolha seu<br><em>modo de operação.</em></h2>
-            <p class="section-intro">Prompts independentes, em português, prontos para copiar ou baixar. Ajuste o tom e as instruções ao seu fluxo de trabalho.</p>
-          </div>
-          <div class="prompt-grid">
-            <article class="prompt-card">
-              <span class="card-number">PROMPT 01 · TÉCNICO</span>
-              <h3>Programação &amp; sistemas</h3>
-              <p>Um copiloto de engenharia para analisar código, depurar, automatizar e explicar decisões com objetividade.</p>
-              <div class="prompt-actions">
-                <a class="button button-small button-primary" href="prompts/jarvis-programacao-sistemas.md" download>Baixar prompt <span aria-hidden="true">↓</span></a>
-                <button class="button button-small button-quiet" type="button" data-copy-prompt="prompts/jarvis-programacao-sistemas.md">Copiar texto <span aria-hidden="true">⧉</span></button>
+          <div class="file-list">
+            <article class="file-card">
+              <div class="file-index">A</div>
+              <div class="file-info">
+                <p class="file-type">SOUL.MD / CHATGPT + OUTRAS IAs</p>
+                <h3>Persona geral</h3>
+                <p>Identidade, tom de voz e princípios do JARVIS para conversas com assistentes de IA.</p>
+              </div>
+              <div class="file-actions">
+                <a class="button button-primary" href="prompts/SOUL.md" download>Baixar <span aria-hidden="true">↓</span></a>
+                <button class="button button-secondary" type="button" data-copy-prompt="prompts/SOUL.md">Copiar <span aria-hidden="true">⧉</span></button>
               </div>
             </article>
-            <article class="prompt-card">
-              <span class="card-number">PROMPT 02 · PESSOAL</span>
-              <h3>Produtividade &amp; rotina</h3>
-              <p>Um parceiro de organização para priorizar, planejar o dia e avançar sem transformar tudo em uma lista infinita.</p>
-              <div class="prompt-actions">
-                <a class="button button-small button-primary" href="prompts/jarvis-produtividade-rotina.md" download>Baixar prompt <span aria-hidden="true">↓</span></a>
-                <button class="button button-small button-quiet" type="button" data-copy-prompt="prompts/jarvis-produtividade-rotina.md">Copiar texto <span aria-hidden="true">⧉</span></button>
+            <article class="file-card">
+              <div class="file-index">B</div>
+              <div class="file-info">
+                <p class="file-type">OPENCODE.MD / AGENTES DE CÓDIGO</p>
+                <h3>Instruções para agentes</h3>
+                <p>Configuração para agentes de programação compatíveis, incluindo OpenCode e Hermes.</p>
+              </div>
+              <div class="file-actions">
+                <a class="button button-primary" href="prompts/OPENCODE.md" download>Baixar <span aria-hidden="true">↓</span></a>
+                <button class="button button-secondary" type="button" data-copy-prompt="prompts/OPENCODE.md">Copiar <span aria-hidden="true">⧉</span></button>
               </div>
             </article>
           </div>
         </section>
 
-        <section class="install-section section-block" id="instalacao" aria-labelledby="install-title">
-          <div class="install-copy">
-            <p class="eyebrow"><span class="eyebrow-line"></span> Comece em minutos</p>
-            <h2 id="install-title">Seu contexto.<br><em>Seu jeito.</em></h2>
-            <p>Os arquivos especializados em <code>/prompts</code> funcionam como ponto de partida. Para a persona geral, use <a class="inline-link" href="Jarvis/SOUL.md" download><code>SOUL.md</code> com ChatGPT e outras IAs</a>; para agentes como OpenCode e Hermes, use <a class="inline-link" href="Jarvis/OPENCODE.md" download><code>OPENCODE.md</code></a>. Personalize instruções e ferramentas para o seu fluxo.</p>
-            <a class="text-link" href="#prompts">Ver os prompts <span aria-hidden="true">↗</span></a>
-          </div>
-          <div class="terminal" aria-label="Exemplo de instalação">
-            <div class="terminal-bar" aria-hidden="true">
-              <span></span><span></span><span></span>
-              <b>QUICK_START</b>
+        <section class="install section" id="instalacao" aria-labelledby="install-title">
+          <div class="section-label"><span>03</span> QUICK START</div>
+          <div class="install-content">
+            <div>
+              <h2 id="install-title">Instalação,<br><span>sem cerimônia.</span></h2>
+              <p>Escolha o arquivo adequado, adicione-o ao contexto do seu assistente e ajuste o que quiser. Os originais em <code>/Jarvis</code> permanecem intactos.</p>
             </div>
-            <div class="terminal-body">
-              <p><i>01</i> Escolha um prompt em <strong>/prompts</strong></p>
-              <p><i>02</i> Copie ou baixe o arquivo <strong>.md</strong></p>
-              <p><i>03</i> Inclua-o nas instruções do seu assistente</p>
-              <p class="success">[PRONTO] adapte e comece a usar.</p>
-            </div>
+            <ol class="steps">
+              <li><span>01</span> Escolha <code>SOUL.md</code> ou <code>OPENCODE.md</code>.</li>
+              <li><span>02</span> Baixe o arquivo ou copie o texto.</li>
+              <li><span>03</span> Adicione-o às instruções da sua IA.</li>
+            </ol>
           </div>
         </section>
       </main>
 
       <footer class="site-footer">
-        <span>JARVIS // INTELIGÊNCIA PESSOAL</span>
-        <a href="https://github.com/joaostack/joaostack.github.io">Código aberto <span aria-hidden="true">↗</span></a>
-        <span>Feito para construir coisas incríveis.</span>
+        <span>JARVIS.SYS <span class="footer-divider">/</span> PERSONAL INTELLIGENCE</span>
+        <a href="https://github.com/joaostack/joaostack.github.io">CÓDIGO ABERTO ↗</a>
+        <span>FEITO PARA CONSTRUIR COISAS.</span>
       </footer>
     </div>
     <p class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></p>

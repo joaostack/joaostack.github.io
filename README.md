@@ -1,12 +1,12 @@
 # JARVIS
 
-Site estático para apresentar a persona JARVIS e seus prompts.
+Site estático minimalista em tema claro, com estética retrô, para apresentar a persona JARVIS.
 
 ## Arquivos
 
 - `Jarvis/SOUL.md`: persona geral para ChatGPT e outras IAs.
 - `Jarvis/OPENCODE.md`: instruções para agentes compatíveis, como OpenCode e Hermes.
-- `prompts/jarvis-programacao-sistemas.md`: assistência de programação e sistemas.
-- `prompts/jarvis-produtividade-rotina.md`: produtividade e organização diária.
+- `prompts/SOUL.md`: cópia de `Jarvis/SOUL.md`, disponibilizada no site.
+- `prompts/OPENCODE.md`: cópia de `Jarvis/OPENCODE.md`, disponibilizada no site.
 
-Abra `index.html` em um servidor estático para navegar pelo site e usar os botões de cópia dos prompts. A cópia usa a Clipboard API do navegador; em geral, ela requer HTTPS ou `localhost`.
+Os originais em `Jarvis/` são mantidos. Abra `index.html` em um servidor estático para navegar pelo site e usar os botões de cópia. A Clipboard API geralmente requer HTTPS ou `localhost`.
