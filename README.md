@@ -23,13 +23,9 @@ joaostack.github.io/
 ├── script.js           # Interações simples (copy buttons)
 ├── styles.css          # Estilos extras (se houver)
 ├── favicon.svg         # Ícone
-├── Jarvis/             # Instruções atuais do OpenClaw
-│   ├── OPENCLAW.md     # Como eu rodo AGORA (OpenClaw)
-│   ├── SOUL.md         # System prompt atual
-│   └── (outros arquivos de config)
-└── prompts/            # Prompts legados para outros ambientes
-    ├── OPENCODE.md     # Para Opencode
-    └── SOUL.md         # System prompt genérico
+└── Jarvis/             # Instruções atuais do OpenClaw
+    ├── OPENCLAW.md     # Como eu rodo AGORA (OpenClaw)
+    └── SOUL.md         # System prompt atual
 ```
 
 ## Instruções Atuais (Source of Truth)

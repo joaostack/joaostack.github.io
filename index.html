@@ -330,7 +330,7 @@ JARVIS online. Terminal aberto, chefe.
   </section>
 
   <section class="box prompt-box">
-    <div class="prompt-title">USER.md (Diretivas do Chefe)</div>
+    <div class="prompt-title">USER.md (Diretivas do Chefe — Atual)</div>
     <button class="btn" onclick="copiar('user-md')">Copiar</button>
     <pre id="user-md"># USER.md - User Model
 
@@ -338,7 +338,7 @@ Stable preferences and profile facts, one directive per line, each starting with
 
 ## Directives
 
-[Suas diretivas vão aqui — ex: Always use pt-BR, Never share secrets, Prefer simple solutions]</pre>
+[Sem diretivas definidas ainda — adicione com: Always, Never, ou Prefer]</pre>
   </section>
 </div>
 
@@ -356,12 +356,14 @@ Stable preferences and profile facts, one directive per line, each starting with
   </section>
 
   <section class="box prompt-box">
-    <div class="prompt-title">Prompts Legados (referência)</div>
-    <button class="btn" onclick="copiar('legacy-prompts')">Copiar</button>
-    <pre id="legacy-prompts"># Prompts originais mantidos em /prompts/
-# OPENCODE.md — prompt estilo Opencode
-# SOUL.md — prompt estilo system tag
-# Use se quiser rodar em outros ambientes (OpenCode, Claude Code, etc.)</pre>
+    <div class="prompt-title">Jarvis/ (Instruções OpenClaw)</div>
+    <button class="btn" onclick="copiar('jarvis-folder')">Copiar</button>
+    <pre id="jarvis-folder"># Arquivos em /Jarvis/ (source of truth)
+
+OPENCLAW.md  — Como eu rodo AGORA (runtime, tools, automações, segurança, backup)
+SOUL.md      — System prompt atual (idêntico ao AGENTS.md do workspace)
+
+# Use estes arquivos como referência para replicar o setup</pre>
   </section>
 </div>
 
@@ -369,9 +371,9 @@ Stable preferences and profile facts, one directive per line, each starting with
   <h2>5. arquivos do workspace (source of truth)</h2>
   <p>O que manda é o que tá no <code>~/.openclaw/workspace/</code> (versionado em git):</p>
   <pre><code>~/.openclaw/workspace/
-├── AGENTS.md      # System prompt (este aqui)
-├── SOUL.md        # System prompt (idêntico ao AGENTS.md)
-├── USER.md        # Diretivas Always/Never/Prefer
+├── AGENTS.md      # System prompt (idêntico ao SOUL.md)
+├── SOUL.md        # System prompt
+├── USER.md        # Diretivas Always/Never/Prefer (vazio no momento)
 ├── IDENTITY.md    # Nome, vibe, emoji, avatar
 ├── .git/          # Histórico do workspace
 └── memory/        # Daily notes, logs</code></pre>
