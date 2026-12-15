@@ -161,6 +161,8 @@
   .checklist { list-style: none; padding-left: 0; }
   .checklist li { padding-left: 24px; position: relative; margin: 8px 0; }
   .checklist li::before { content: "[ ]"; position: absolute; left: 0; color: #0ff; font-family: inherit; }
+  .download-link { display: inline-block; border: 2px solid #0f0; padding: 10px 14px; color: #0f0; font-weight: bold; margin: 8px 0 14px; }
+  .download-link:hover { background: #0f0; color: #000; }
 </style>
 </head>
 <body>
@@ -170,7 +172,7 @@
 <header>
   <h1>JARVIS — Install Guide</h1>
   <div class="subtitle">OpenClaw Gateway + JARVIS Agent Setup</div>
-  <div class="subtitle" style="margin-top:6px;"><b>Linux nativo · Windows (WSL2) · Passo a passo completo</b></div>
+  <div class="subtitle" style="margin-top:6px;"><b>Windows · macOS · Linux x64 · Passo a passo completo</b></div>
 </header>
 
 <a href="../" class="nav-link">← Voltar ao site principal</a>
@@ -180,15 +182,12 @@
   <table>
     <thead><tr><th>Requisito</th><th>Mínimo</th><th>Recomendado</th></tr></thead>
     <tbody>
-      <tr><td>OS</td><td>Linux (Ubuntu 22.04+, Debian 12, Fedora 39+, Arch) ou Windows 10/11 + WSL2</td><td>Linux nativo</td></tr>
-      <tr><td>RAM</td><td>4 GB</td><td>8 GB+</td></tr>
-      <tr><td>Disk</td><td>10 GB livres</td><td>20 GB+ (SSD/NVMe)</td></tr>
-      <tr><td>Node.js</td><td>20+ (LTS)</td><td>22+ ou 26+</td></tr>
-      <tr><td>Git</td><td>2.30+</td><td>Latest</td></tr>
-      <tr><td>Docker</td><td>Opcional</td><td>24+</td></tr>
+      <tr><td>OS</td><td>Windows, macOS ou Linux x64</td><td>Windows 11 / macOS atual / Linux x64</td></tr>
+      <tr><td>Node.js</td><td>Não precisa instalar manualmente no app</td><td>Instalado pelo instalador</td></tr>
+      <tr><td>Tempo</td><td>Cerca de 2 minutos</td><td>Depende do provedor/modelo</td></tr>
     </tbody>
   </table>
-  <p class="warn">⚠️ Windows: Use <b>WSL2</b> (Ubuntu/Debian). OpenClaw não roda nativamente no Windows.</p>
+  <p class="info">✅ Windows: o aplicativo desktop oficial instala o Gateway e guia toda a configuração. <b>WSL2 é opcional</b>.</p>
 </section>
 
 <section class="box">
@@ -256,23 +255,33 @@ sudo systemctl status openclaw</code></pre>
 </section>
 
 <section class="box">
-  <h2>🪟 Windows — Via WSL2</h2>
+  <h2>🪟 Windows — Aplicativo oficial (recomendado)</h2>
+  <p>O OpenClaw tem aplicativo desktop oficial para <b>Windows, macOS e Linux x64</b>. No Windows, não é necessário configurar WSL2, Node.js ou Gateway manualmente.</p>
 
-  <h3>1. Instalar WSL2 + Ubuntu</h3>
-  <pre><code># PowerShell as Admin
-wsl --install -d Ubuntu
-# Reinicia PC</code></pre>
+  <h3>1. Baixar o aplicativo</h3>
+  <a class="download-link" href="https://openclaw.ai/#quickstart" target="_blank" rel="noopener">⬇ BAIXAR OPENCLAW PARA WINDOWS ↗</a>
+  <p>Baixe apenas pelo site oficial: <a href="https://openclaw.ai/" target="_blank" rel="noopener">openclaw.ai</a>. Evite instaladores de terceiros.</p>
 
-  <h3>2. Dentro do Ubuntu (WSL2)</h3>
-  <p>Siga <b>exatamente os mesmos passos Linux</b> acima.</p>
+  <h3>2. Instalar e iniciar</h3>
+  <p>Abra o instalador, execute o <b>OpenClaw</b> e siga o assistente. O app configura o Gateway em segundo plano e abre o chat/dashboard.</p>
 
-  <h3>3. Acessar do Windows</h3>
-  <p><code>http://localhost:PORT</code> (WSL2 faz port forwarding automático)</p>
-  <p class="info">💡 Use <b>Windows Terminal</b> + profile Ubuntu para melhor experiência.</p>
+  <h3>3. Conectar um modelo</h3>
+  <p>No onboarding, escolha um provedor compatível, faça login ou informe uma API key. Você pode trocar o modelo depois.</p>
+
+  <h3>4. Criar seu primeiro chat</h3>
+  <p>Converse no aplicativo. Telegram, Discord, Slack, WhatsApp e outras integrações são opcionais.</p>
+
+  <p class="info">💡 <b>WSL2 continua disponível</b> para quem prefere rodar o CLI em um ambiente Linux, mas não é mais a instalação padrão do Windows.</p>
+
+  <h3>Alternativa: terminal no Windows</h3>
+  <pre><code>powershell -c "irm https://openclaw.ai/install.ps1 | iex"
+
+openclaw onboard</code></pre>
 </section>
 
 <section class="box">
   <h2>🤖 Configurar Agente JARVIS</h2>
+  <p>Depois que o aplicativo concluir o onboarding, abra o dashboard e configure o agente. O app desktop já cuida do Gateway; não é necessário clonar o código-fonte para uma instalação normal.</p>
 
   <h3>1. Criar agent no Control UI</h3>
   <p>Agents → Create Agent:</p>

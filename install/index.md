@@ -2,7 +2,7 @@
 
 > **Think different. Break things. Understand everything. Build better.**
 
-Guia passo a passo para subir seu próprio **OpenClaw Gateway** self-hosted e configurar o agente **JARVIS** (persona punk/hacker/cyberpunk, PT-BR) no **Linux** ou **Windows (WSL2)**.
+Guia passo a passo para instalar o **OpenClaw Desktop** e configurar o agente **JARVIS** (persona punk/hacker/cyberpunk, PT-BR) no **Windows**, macOS ou Linux.
 
 ---
 
@@ -10,14 +10,11 @@ Guia passo a passo para subir seu próprio **OpenClaw Gateway** self-hosted e co
 
 | Requisito | Mínimo | Recomendado |
 |-----------|--------|-------------|
-| **OS** | Linux (Ubuntu 22.04+, Debian 12, Fedora 39+, Arch) ou Windows 10/11 + WSL2 | Linux nativo |
-| **RAM** | 4 GB | 8 GB+ |
-| **Disk** | 10 GB livres | 20 GB+ (SSD/NVMe) |
-| **Node.js** | 20+ (LTS) | 22+ ou 26+ |
-| **Git** | 2.30+ | Latest |
-| **Docker** | Opcional (para alguns plugins) | 24+ |
+| **OS** | Windows, macOS ou Linux x64 | Windows 11 / macOS atual / Linux x64 |
+| **Node.js** | Não precisa instalar manualmente no app | Instalado pelo instalador |
+| **Tempo** | Cerca de 2 minutos | Depende do provedor/modelo |
 
-> ⚠️ **Windows**: Use **WSL2** (Ubuntu/Debian). O OpenClaw não roda nativamente no Windows (sem WSL).
+> ✅ **Windows:** o aplicativo desktop oficial instala o Gateway e guia toda a configuração. **WSL2 é opcional**, não requisito.
 
 ---
 
@@ -113,36 +110,49 @@ Abra no navegador: `http://localhost:PORT` (porta definida no setup, default cos
 
 ---
 
-## 🪟 Windows — Via WSL2 (Única forma suportada)
+## 🪟 Windows — Aplicativo oficial (recomendado)
 
-### 1. Habilitar WSL2 e instalar Ubuntu
+O OpenClaw agora tem aplicativo desktop oficial para **Windows, macOS e Linux x64**. No Windows, não é necessário configurar WSL2, Node.js ou Gateway manualmente.
+
+### 1. Baixar o aplicativo
+
+<a class="download-link" href="https://openclaw.ai/#quickstart" target="_blank" rel="noopener">⬇ BAIXAR OPENCLAW PARA WINDOWS ↗</a>
+
+Baixe apenas pelo site oficial: [openclaw.ai](https://openclaw.ai/). Evite instaladores de terceiros — malware também sabe usar botão “Download”.
+
+### 2. Instalar e iniciar
+
+Abra o instalador, execute o **OpenClaw** e siga o assistente. O app configura o Gateway em segundo plano e abre o chat/dashboard.
+
+### 3. Conectar um modelo
+
+No onboarding, escolha um provedor compatível, faça login ou informe uma API key. Você pode trocar o modelo depois.
+
+### 4. Criar seu primeiro chat
+
+Converse no aplicativo. Telegram, Discord, Slack, WhatsApp e outras integrações são opcionais e podem ser conectadas depois.
+
+> 💡 **WSL2 continua disponível** para quem prefere rodar o CLI em um ambiente Linux, mas não é mais a instalação padrão do Windows.
+
+### Alternativa: terminal no Windows
+
+No PowerShell, o instalador oficial também pode iniciar o onboarding:
 
 ```powershell
-# PowerShell como Administrator
-wsl --install -d Ubuntu
-# Reinicia o PC
+powershell -c "irm https://openclaw.ai/install.ps1 | iex"
 ```
 
-### 2. Dentro do Ubuntu (WSL2), siga os passos **Linux** acima
+Depois, se necessário:
 
-```bash
-# Já está no Linux, rode tudo igual:
-# 1. Dependências
-# 2. Node.js 22+
-# 3. OpenClaw Gateway
-# 4. systemd (opcional — WSL2 tem systemd limitado, melhor rodar manual ou via screen/tmux)
+```powershell
+openclaw onboard
 ```
-
-### 3. Acessar do Windows
-
-- Control UI: `http://localhost:PORT` (WSL2 faz port forwarding automático)
-- Ou use o IP do WSL: `wsl hostname -I` → `http://IP:PORT`
-
-> 💡 **Dica**: Use **Windows Terminal** + **Ubuntu profile** para melhor experiência.
 
 ---
 
 ## 🤖 Configurar Agente JARVIS
+
+Depois que o aplicativo concluir o onboarding, abra o dashboard e configure o agente. O app desktop já cuida do Gateway; não é necessário clonar o código-fonte para uma instalação normal.
 
 Após o Gateway rodando e Control UI acessível:
 
