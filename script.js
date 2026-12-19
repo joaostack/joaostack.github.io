@@ -1,4 +1,13 @@
 document.addEventListener('DOMContentLoaded', () => {
+  // Terminal initialization - add boot line
+  const terminal = document.querySelector('.terminal');
+  if (terminal) {
+    const bootLine = document.createElement('div');
+    bootLine.className = 'line';
+    bootLine.innerHTML = '<span class="ok">[OK]</span> sistema inicializado · JARVIS online';
+    terminal.insertBefore(bootLine, terminal.firstChild);
+  }
+
   // Terminal line animation
 
   // Glow on hover for social links
