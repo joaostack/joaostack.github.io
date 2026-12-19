@@ -1,107 +1,26 @@
 document.addEventListener('DOMContentLoaded', () => {
-  // Terminal initialization - add boot line
-  const terminal = document.querySelector('.terminal');
-  if (terminal) {
-    const bootLine = document.createElement('div');
-    bootLine.className = 'line';
-    bootLine.innerHTML = '<span class="ok">[OK]</span> sistema inicializado · JARVIS online';
-    terminal.insertBefore(bootLine, terminal.firstChild);
-  }
 
-  // Terminal line animation
-
-  // Glow on hover for social links
-  const socialLinks = document.querySelectorAll('.social-links .btn');
-  socialLinks.forEach(link => {
-    link.addEventListener('mouseenter', () => {
-      link.style.boxShadow = '0 0 30px rgba(0, 255, 239, 0.5)';
-    });
-    link.addEventListener('mouseleave', () => {
-      link.style.boxShadow = 'none';
-    });
-  });
-
-  // Card hover effects
-  const cards = document.querySelectorAll('.card');
-  cards.forEach(card => {
-    card.addEventListener('mouseenter', () => {
-      card.style.transform = 'translateY(-4px)';
-      card.style.boxShadow = '0 8px 30px rgba(0, 255, 239, 0.2)';
-    });
-    card.addEventListener('mouseleave', () => {
-      card.style.transform = 'translateY(0)';
-      card.style.boxShadow = 'none';
-    });
-  });
-
-  // Smooth scroll for anchor links
-  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function(e) {
-      e.preventDefault();
-      const target = document.querySelector(this.getAttribute('href'));
-      if (target) {
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    });
-  });
-
-  // Scroll reveal on load
-  const observerOptions = {
-    threshold: 0.1,
-    rootMargin: '0px 0px -50px 0px'
-  };
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.style.opacity = '1';
-        entry.target.style.transform = 'translateY(0)';
-      }
-    });
-  }, observerOptions);
-
-  // Initialize scroll reveal for sections
-  document.querySelectorAll('.section:not(.hero)').forEach(section => {
-    section.style.opacity = '0';
-    section.style.transform = 'translateY(40px)';
-    section.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
-    observer.observe(section);
-  });
-
-  // Avatar eye interaction
-  const avatar = document.querySelector('.avatar');
-  if (avatar) {
-    let mouseX = 0;
-    let mouseY = 0;
-
-    document.addEventListener('mousemove', (e) => {
-      mouseX = (e.clientX / window.innerWidth - 0.5) * 20;
-      mouseY = (e.clientY / window.innerHeight - 0.5) * 20;
-    });
-
-    setInterval(() => {
-      const eyes = document.querySelectorAll('.eye');
-      eyes.forEach((eye, i) => {
-        const offset = i === 0 ? -20 : 20;
-        eye.style.transform = `translateX(${mouseX + offset}px) translateY(${mouseY}px)`;
+  // Copy to clipboard
+  document.querySelectorAll('.btn.copy').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const code = btn.dataset.code;
+      navigator.clipboard.writeText(code).then(() => {
+        showToast('Copiado!');
       });
-    }, 50);
-  }
+    });
+  });
 
-  // Toast notification system
+  // Toast system
   const toastEl = document.querySelector('#toast');
   if (toastEl) {
     window.showToast = function(message) {
       toastEl.textContent = message;
       toastEl.classList.add('show');
-
       setTimeout(() => {
         toastEl.classList.remove('show');
       }, 3000);
     };
   }
-
-  // Initialize showToast if exists
   if (typeof showToast === 'undefined') {
     window.showToast = (message) => {
       const toast = document.querySelector('.toast');
@@ -113,3 +32,37 @@ document.addEventListener('DOMContentLoaded', () => {
     };
   }
 });
+
+// OS toggle
+document.getElementById('os-select').addEventListener('change', e => {
+  const linux = document.getElementById('openclaw-linux');
+  const windows = document.getElementById('openclaw-windows');
+  if (e.target.value === 'linux') {
+    linux.style.display = 'block';
+    windows.style.display = 'none';
+  } else {
+    linux.style.display = 'none';
+    windows.style.display = 'block';
+  }
+});
+
+// Proxy type toggle
+document.getElementById('proxy-type').addEventListener('change', e => {
+  const socks = document.querySelector('#card-9router .cmd-block:last-child');
+  const http = document.querySelector('#card-9router .cmd-block:first-child');
+  if (e.target.value === 'socks5') {
+    socks.style.display = 'block';
+    http.style.display = 'none';
+  } else {
+    socks.style.display = 'none';
+    http.style.display = 'block';
+  }
+});
+
+function copyCmd(id) {
+  const block = document.getElementById(id);
+  const text = block.querySelector('code').innerText;
+  navigator.clipboard.writeText(text).then(() => {
+    showToast('Copiado!');
+  });
+}
