@@ -27,12 +27,15 @@
     .cmd-block{background:#050505;border:1px solid #333;padding:16px;border-radius:4;margin:12px 0;overflow-x:auto}
     .cmd{color:#0ff;font-family:inherit;font-size:0.9rem}
     .lbl{color:#6a6a7a;font-size:0.75rem;text-transform:uppercase;letter-spacing:0.08em;display:block;margin-bottom:4px}
+    .hint{color:#6a6a7a;font-size:0.8rem;margin:8px 0;padding:8px;border:1px solid #333;border-radius:4;background:#0a0a0f}
+    a:focus-visible,button:focus-visible{outline:2px solid #00ffef;outline-offset:4px}
   </style>
 </head>
 <body>
   <div class="max">
     <h1>JARVIS</h1>
     <div class="tag">OpenClaw · 9router · OpenCode</div>
+    <p class="hint">Clique nos botões "Copiar comando" para copiar automaticamente os comandos abaixo. Funciona em qualquer navegador.</p>
 
     <!-- OpenClaw -->
     <div class="card" id="card-openclaw">
@@ -47,8 +50,8 @@
       </div>
       <button class="btn" onclick="copyCmd('openclaw-windows')">Copiar comando Windows</button>
       <button class="btn btn-secondary" onclick="copyCmd('openclaw-linux')">Copiar comando Linux</button>
-      <div class="cmd-block" id="openclaw-windows"><span class="lbl">Windows (PowerShell):</span><code class="cmd">powershell -c \"irm https://openclaw.ai/install.ps1 | iex\"</code></div>
-      <div class="cmd-block" id="openclaw-linux" style="display:none"><span class="lbl">Linux (bash):</span><code class="cmd">bash -c \"<(curl -fsSL https://openclaw.ai/install.sh)\"</code></div>
+      <div class="cmd-block" id="openclaw-windows"><span class="lbl">Windows (PowerShell):</span><code class="cmd">powershell -c "irm https://openclaw.ai/install.ps1 | iex"</code></div>
+      <div class="cmd-block" id="openclaw-linux" style="display:none"><span class="lbl">Linux (bash):</span><code class="cmd">bash -c "<(curl -fsSL https://openclaw.ai/install.sh)"</code></div>
     </div>
 
     <!-- 9router -->
@@ -63,8 +66,10 @@
         </select>
       </div>
       <button class="btn" onclick="copyCmd('9router-cmd')">Copiar comando proxy</button>
-      <div class="cmd-block"><span class="lbl">Proxy HTTP:</span><code class="cmd">export HTTP_PROXY=\"http://127.0.0.1:PORT\"\nexport HTTPS_PROXY=\"http://127.0.0.1:PORT\"</code></div>
-      <div class="cmd-block" style="display:none"><span class="lbl">Proxy SOCKS5:</span><code class="cmd">export HTTP_PROXY=\"socks5://127.0.0.1:PORT\"\nexport HTTPS_PROXY=\"socks5://127.0.0.1:PORT\"</code></div>
+      <div class="cmd-block"><span class="lbl">Proxy HTTP:</span><code class="cmd">export HTTP_PROXY="http://127.0.0.1:PORT"
+export HTTPS_PROXY="http://127.0.0.1:PORT"</code></div>
+      <div class="cmd-block" style="display:none"><span class="lbl">Proxy SOCKS5:</span><code class="cmd">export HTTP_PROXY="socks5://127.0.0.1:PORT"
+export HTTPS_PROXY="socks5://127.0.0.1:PORT"</code></div>
     </div>
 
     <!-- OpenCode -->
@@ -84,10 +89,15 @@
       const block = document.getElementById(id);
       const text = block.querySelector('code').innerText;
       navigator.clipboard.writeText(text).then(() => {
-        const success = document.getElementById('copy-success');
-        success.classList.add('show');
-        setTimeout(() => success.classList.remove('show'), 2000);
+        showToast('Copiado!');
       });
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('copy-success');
+      toast.textContent = message;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2000);
     }
 
     // Toggle Linux/Windows based on select
