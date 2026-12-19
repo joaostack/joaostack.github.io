@@ -17,24 +17,33 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function drawMatrix() {
-      matrixCtx.fillStyle = 'rgba(10, 10, 15, 0.05)';
+      // Fundo sutil: limpar com transparência bem leve
+      matrixCtx.fillStyle = 'rgba(10, 10, 15, 0.015)';
       matrixCtx.fillRect(0, 0, matrixCanvas.width, matrixCanvas.height);
 
       matrixCtx.fillStyle = fontColor;
-      matrixCtx.font = fontSize + 'px monospace';
+      matrixCtx.font = (fontSize - 2) + 'px monospace';
+
+      // Menos colunas — efeito mais leve
+      const activeColumns = Math.max(1, Math.floor(columns.length * 0.3));
 
       for (let i = 0; i < columns.length; i++) {
+        // Apenas algumas colunas têm texto a cada frame
+        const shouldDraw = i < activeColumns || Math.random() > 0.8;
+        if (!shouldDraw) continue;
+
         const text = chars.charAt(Math.floor(Math.random() * chars.length));
         matrixCtx.fillText(text, i * fontSize, columns[i] * fontSize);
 
-        if (columns[i] * fontSize > matrixCanvas.height && Math.random() > 0.975) {
+        // Scroll mais lento e raro
+        if (columns[i] * fontSize > matrixCanvas.height && Math.random() > 0.98) {
           columns[i] = 0;
         }
-        columns[i]++;
+        columns[i] += 0.3; // incremental menor
       }
     }
 
-    setInterval(drawMatrix, 50);
+    setInterval(drawMatrix, 150);
   }
 
   // Terminal line animation
