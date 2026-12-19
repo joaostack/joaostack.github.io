@@ -1,0 +1,7 @@
+title: JARVIS — guia simples do OpenClaw
+description: Um guia simples, em português, para instalar o OpenClaw e configurar o JARVIS.
+exclude:
+  - README.md
+  - Jarvis/
+  - memory/
+  - install/index.md
