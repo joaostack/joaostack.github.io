@@ -129,7 +129,10 @@ class SiteTests(unittest.TestCase):
     def test_writing_skill(self):
         from html import escape
         source = (ROOT/"content/escrita-humana/SKILL.md").read_text()
-        self.assertEqual((ROOT/"downloads/escrita-humana.txt").read_text(), source)
+        download = (ROOT/"downloads/escrita-humana.txt").read_text()
+        header, body = download.split("\n---\n", 1)
+        self.assertEqual(header, "---\nlayout: null")
+        self.assertEqual(body, source)
         rendered = (ROOT/"jarvis/escrita-humana/index.html").read_text()
         self.assertIn(f'<code id="escrita-humana-source">{escape(source.strip())}</code>', rendered)
         self.assertIn('data-copy="escrita-humana-source"', rendered)

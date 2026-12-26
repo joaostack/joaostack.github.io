@@ -235,7 +235,8 @@ PAGES = {
 
 
 def build(check=False):
-    files = {"downloads/escrita-humana.txt": WRITING_SOURCE}
+    # Jekyll consumes the first YAML block. Keep the skill's own header in the body.
+    files = {"downloads/escrita-humana.txt": "---\nlayout: null\n---\n" + WRITING_SOURCE}
     for slug, (title, desc, content) in PAGES.items():
         files[slug + "index.html"] = shell(slug, title, desc, content)
     not_found = page_title("404 / SIGNAL LOST", "Página não encontrada.", "O endereço pode ter mudado. Volte ao início ou explore os projetos.", link("/", "Voltar ao início", True))

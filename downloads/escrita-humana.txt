@@ -1,4 +1,7 @@
 ---
+layout: null
+---
+---
 name: escrita-humana
 description: Escreva e revise textos em português brasileiro ou inglês. Use para transformar notas em prosa, tirar o tom genérico de posts, artigos, e-mails e documentação ou adaptar um rascunho à voz do autor. Draft or edit natural English and Brazilian Portuguese prose while preserving facts and author voice.
 ---
