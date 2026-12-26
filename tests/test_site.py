@@ -168,6 +168,14 @@ class SiteTests(unittest.TestCase):
         for path in ("index.html", "jarvis/index.html"):
             self.assertIn("/jarvis/reprompter/", Page(ROOT/path).links)
 
+    def test_reprompter_research_links(self):
+        page = Page(ROOT/"jarvis/reprompter/index.html")
+        source = (ROOT/"content/reprompter/SKILL.md").read_text()
+        for paper in ("2311.04205", "2303.17651", "2310.01798"):
+            url = "https://arxiv.org/abs/" + paper
+            self.assertIn(url, page.links)
+            self.assertIn(url, source)
+
     def test_assets_size(self):
         self.assertLess((ROOT/"img/neon-haze.jpg").stat().st_size, 500000)
         self.assertTrue((ROOT/"fonts/OFL.txt").is_file())

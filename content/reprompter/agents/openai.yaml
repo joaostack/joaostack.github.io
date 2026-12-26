@@ -1,4 +1,4 @@
 interface:
   display_name: "Reprompter"
-  short_description: "Reescreva um pedido como prompt para outro chat"
-  default_prompt: "Use $reprompter para preparar meu pedido para outro chat."
+  short_description: "Revise o pedido internamente e execute a tarefa"
+  default_prompt: "Use $reprompter para escrever um e-mail curto de cobrança."

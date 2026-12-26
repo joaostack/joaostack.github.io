@@ -185,7 +185,7 @@ nvim
 PROMPT = (ROOT / "content/jarvis-prompt.txt").read_text()
 JARVIS = page_title("LAB / ASSISTENTE", "JARVIS.", "Meu prompt público para colaborar com um assistente de programação: ler antes de editar, conferir o que foi executado e não inventar resultados.") + f'''
 <section class="wrap section tight"><div class="details-grid"><article class="detail"><h3>Verificar</h3><p>Resultados ligados ao código e às saídas reais das ferramentas.</p></article><article class="detail"><h3>Testar</h3><p>Testes e revisão das alterações antes de declarar uma tarefa concluída.</p></article><article class="detail"><h3>Explicar</h3><p>Comunicar o motivo, os limites e as decisões de forma direta.</p></article></div></section>
-<section class="wrap section" id="skills"><p class="eyebrow"><span></span> SKILLS / CODEX</p><h2>Protocolos de trabalho.</h2><div class="project-grid">{card("01 / COGNITION", "Metacognition", "Como o JARVIS protege alterações locais, consulta a memória do projeto e verifica o resultado.", ["Markdown", "AI", "Workflow"], "/jarvis/metacognition/", "Ler e baixar skill")}{card("02 / ESCRITA", "Escrita Humana", "Para escrever e revisar em português e inglês sem perder a voz de quem assina o texto.", ["PT-BR", "EN", "Markdown"], "/jarvis/escrita-humana/", "Ler e baixar skill")}{card("03 / PROMPTS", "Prompt Engineer", "Compare duas versões do mesmo prompt e veja qual delas identifica uma falha no log.", ["Codex", "Avaliação"], "/jarvis/prompt-engineer/", "Ler e baixar skill")}{card("04 / PROMPTS", "Reprompter", "Prepare um pedido para colar em outro chat. A tarefa fica para o próximo assistente.", ["Codex", "/prompt"], "/jarvis/reprompter/", "Ler e baixar skill")}</div></section>
+<section class="wrap section" id="skills"><p class="eyebrow"><span></span> SKILLS / CODEX</p><h2>Protocolos de trabalho.</h2><div class="project-grid">{card("01 / COGNITION", "Metacognition", "Como o JARVIS protege alterações locais, consulta a memória do projeto e verifica o resultado.", ["Markdown", "AI", "Workflow"], "/jarvis/metacognition/", "Ler e baixar skill")}{card("02 / ESCRITA", "Escrita Humana", "Para escrever e revisar em português e inglês sem perder a voz de quem assina o texto.", ["PT-BR", "EN", "Markdown"], "/jarvis/escrita-humana/", "Ler e baixar skill")}{card("03 / PROMPTS", "Prompt Engineer", "Compare duas versões do mesmo prompt e veja qual delas identifica uma falha no log.", ["Codex", "Avaliação"], "/jarvis/prompt-engineer/", "Ler e baixar skill")}{card("04 / PROMPTS", "Reprompter", "A skill revisa o pedido internamente e executa a tarefa na mesma conversa.", ["Codex", "Execução"], "/jarvis/reprompter/", "Ler e baixar skill")}</div></section>
 <section class="wrap section" id="jarvis-prompt"><p class="eyebrow"><span></span> PROMPT / VERSÃO PÚBLICA</p><h2>Prompt do meu JARVIS.</h2><p class="section-copy">O texto que já estava publicado no site, preservado abaixo para leitura e cópia.</p>{code_block("public-jarvis-template", PROMPT, "JARVIS.md")}</section>
 <section class="wrap section"><div class="callout"><p class="eyebrow"><span></span> PROJETOS EM COLABORAÇÃO</p><h2>Neon Haze 2049.</h2><p>O desktop, o terminal e o editor foram trabalhados com o Jarvis. Os códigos e os respectivos testes estão nos repositórios públicos.</p><div class="actions">{link("/setup/","Desktop")}{link("/dotfiles/","Dotfiles")}{link("/neovim/","Neovim")}</div></div></section>'''
 
@@ -243,17 +243,20 @@ ENGINEER = page_title(
 REPROMPTER_SOURCE = (ROOT / "content/reprompter/SKILL.md").read_text()
 REPROMPTER = page_title(
     "LAB / JARVIS / 04", "Reprompter.",
-    "Transforme um pedido curto em um prompt pronto para colar em outro chat. A skill entrega o texto revisado e indica o que precisou assumir.",
+    "Escreva o pedido do seu jeito. A Reprompter esclarece a tarefa internamente e entrega o resultado na mesma conversa.",
     '<a class="button primary" href="/downloads/reprompter.txt" download="SKILL.md">Baixar SKILL.md <span aria-hidden="true">↓</span></a>' + link("#source", "Ler instruções")
 ) + f'''
 <section class="wrap section tight"><p class="eyebrow"><span></span> EXEMPLOS / PEDIDOS</p><h2>Quando usar a Reprompter?</h2>
 <div class="details-grid">
-<article class="detail"><h3>Começar com /prompt</h3><p>“/prompt crie um jogo estilo GTA” vira um pedido para criar um primeiro protótipo jogável, com uma missão de entrega em uma cidade original.</p></article>
-<article class="detail"><h3>Revisar um rascunho</h3><p>“Melhora esse prompt: faz um e-mail cobrando um cliente.” A skill prepara a instrução e deixa campos para nome, valor e vencimento.</p></article>
-<article class="detail"><h3>Pedir a tarefa diretamente</h3><p>“Crie um script que renomeia fotos por data.” A Reprompter fica de fora. O assistente pode escrever o script.</p></article>
+<article class="detail"><h3>Código</h3><p>“$reprompter faça uma função em Go que converta minutos em horas e minutos.” Você recebe a função. Para conferir, use 125 minutos e espere 2 horas e 5 minutos.</p></article>
+<article class="detail"><h3>Texto</h3><p>“$reprompter faz um e-mail curto cobrando um cliente.” Você recebe o assunto e a mensagem. O envio fica por sua conta.</p></article>
+<article class="detail"><h3>Pedido comum</h3><p>“Crie um script que renomeia fotos por data.” O assistente atende ao pedido normalmente, sem acionar a Reprompter.</p></article>
 </div></section>
+<section class="wrap section"><p class="eyebrow"><span></span> PESQUISA</p><h2>Por que revisar e testar?</h2>
+<p class="section-copy">Deng e colegas estudaram a reformulação da pergunta antes de responder. Madaan e colegas avaliaram a revisão da própria resposta. Nos testes de raciocínio de Huang e colegas, a autocorreção sem informação externa às vezes piorou o resultado. Por isso a skill pede uma verificação independente sempre que possível.</p>
+<div class="actions">{link("https://arxiv.org/abs/2311.04205", "Rephrase and Respond")}{link("https://arxiv.org/abs/2303.17651", "Self-Refine")}{link("https://arxiv.org/abs/2310.01798", "Limites da autocorreção")}</div></section>
 <section class="wrap section skill-source" id="source"><p class="eyebrow"><span></span> CODEX / MARKDOWN</p><h2>Como usar.</h2>
-<p class="section-copy">Salve o arquivo em <code>~/.codex/skills/reprompter/SKILL.md</code>. Experimente pedir “Use $reprompter para criar um prompt sobre meu jogo”. O prefixo <code>/prompt</code> é uma convenção de texto da skill e depende de o chat encaminhar a mensagem ao modelo.</p>
+<p class="section-copy">Salve o arquivo em <code>~/.codex/skills/reprompter/SKILL.md</code>. Digite <code>$reprompter</code> seguido da tarefa. Se quiser receber o próprio prompt para usar em outro chat, escolha a <a href="/jarvis/prompt-engineer/">Prompt Engineer</a>.</p>
 {code_block("reprompter-source", REPROMPTER_SOURCE, "SKILL.md")}</section>
 <section class="wrap section related"><h2>Mais do JARVIS.</h2><div class="actions">{link("/jarvis/#skills", "Skills")}{link("/jarvis/prompt-engineer/", "Prompt Engineer")}</div></section>'''
 
@@ -267,7 +270,7 @@ PAGES = {
     "jarvis/metacognition/": ("Metacognition", "Protocolo cognitivo de agentes de código: memória, limites, planejamento, testes e consolidação. Markdown original para download.", METACOGNITION),
     "jarvis/escrita-humana/": ("Escrita Humana", "Skill para escrever e revisar em PT-BR e inglês com a voz do autor. Veja o exemplo e baixe o SKILL.md para o Codex.", WRITING),
     "jarvis/prompt-engineer/": ("Prompt Engineer", "Revise prompts no Codex e compare resultados com casos de teste. Leia o exemplo e baixe o SKILL.md.", ENGINEER),
-    "jarvis/reprompter/": ("Reprompter", "Crie e revise prompts para outro chat. Veja exemplos de uso da Reprompter e baixe o SKILL.md para o Codex.", REPROMPTER),
+    "jarvis/reprompter/": ("Reprompter", "Use a Reprompter para revisar o pedido internamente e executar a tarefa. Veja exemplos, consulte as pesquisas e baixe o SKILL.md.", REPROMPTER),
 }
 
 
