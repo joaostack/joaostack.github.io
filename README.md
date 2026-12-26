@@ -13,6 +13,7 @@ do site e o ecossistema de configurações desenvolvido com Jarvis (OpenAI).
 - `/dotfiles/` — Zsh, Starship, tmux, Fastfetch e atalhos.
 - `/neovim/` — configuração modular de IDE, instalação e comandos.
 - `/jarvis/` — prompt público original, preservado para leitura e cópia.
+- `/jarvis/metacognition/` — skill Metacognition com Markdown original para leitura, cópia e download (`downloads/metacognition.md`).
 - `/404.html` — página de erro com navegação.
 
 O site é HTML, CSS e JavaScript estático, sem dependências de runtime ou

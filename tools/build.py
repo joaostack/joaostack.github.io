@@ -38,7 +38,8 @@ def card(number, title, description, tags, href, label="Ver projeto"):
 def shell(slug, title, description, main, *, noindex=False):
     path = "/" + slug
     nav = "".join(
-        f'<a href="/{s}"' + (' aria-current="page"' if s == slug else "") + f'>{label}</a>'
+        f'<a href="/{s}"' + (' aria-current="page"' if s == slug else
+             ' aria-current="location"' if s == "jarvis/" and slug.startswith(s) else "") + f'>{label}</a>'
         for s, label in NAV
     )
     full_title = f"{title} | joaostack" if slug else "joaostack — laboratório de software & Neon Haze"
@@ -102,7 +103,7 @@ HOME = f'''<section class="hero" id="inicio"><div class="wrap hero-grid"><div cl
 <div class="project-grid">{setup_cards()}</div></section>
 <section class="wrap section split feature-section"><div><p class="eyebrow"><span></span> 02 / ENGENHARIA</p><h2>Entender primeiro. Construir depois.</h2><p class="section-copy">APIs, contêineres, redes, desenvolvimento e ferramentas que combinam com a minha curiosidade sobre sistemas.</p>{link("/projetos/#software", "Ver projetos de software")}</div>
 <div class="feature-panel"><div class="terminal-line"><span class="dot amber"></span><span class="dot cyan"></span><span class="dot pink"></span><span>~/projects</span></div><div class="manifest"><p><span>01</span> OrchestraDev <small>ASP.NET Core + Vue</small></p><p><span>02</span> DockerGo <small>Go + Docker</small></p><p><span>03</span> BlogAPI <small>C# + Minimal API</small></p></div></div></section>
-<section class="wrap section jarvis-home" id="jarvis-prompt"><p class="eyebrow"><span></span> 03 / COLABORAÇÃO</p><h2>JARVIS</h2><p class="section-copy">Meu prompt público para trabalhar com código: verificar arquivos, testar mudanças e explicar o que realmente aconteceu. Também assina a identidade Neon Haze que criamos juntos.</p>{link("/jarvis/#jarvis-prompt", "Ler prompt público")}</section>'''
+<section class="wrap section jarvis-home" id="jarvis-prompt"><p class="eyebrow"><span></span> 03 / COLABORAÇÃO</p><h2>JARVIS</h2><p class="section-copy">Meu prompt público para trabalhar com código: verificar arquivos, testar mudanças e explicar o que realmente aconteceu. Também assina a identidade Neon Haze que criamos juntos.</p><div class="actions">{link("/jarvis/#jarvis-prompt", "Ler prompt público")}{link("/jarvis/metacognition/", "Skill Metacognition")}</div></section>'''
 
 
 PROJECTS = page_title("CATÁLOGO / OPEN SOURCE", "Projetos.", "Uma seleção dos meus repositórios públicos, com documentação das configurações que construí e dos projetos de software em que trabalho.", link("https://github.com/joaostack?tab=repositories", "Todos no GitHub", True)) + f'''
@@ -184,8 +185,22 @@ nvim
 PROMPT = (ROOT / "content/jarvis-prompt.txt").read_text()
 JARVIS = page_title("LAB / ASSISTENTE", "JARVIS.", "Meu prompt público para colaborar com um assistente de programação: ler antes de editar, conferir o que foi executado e não inventar resultados.") + f'''
 <section class="wrap section tight"><div class="details-grid"><article class="detail"><h3>Verificar</h3><p>Resultados ligados ao código e às saídas reais das ferramentas.</p></article><article class="detail"><h3>Testar</h3><p>Testes e revisão das alterações antes de declarar uma tarefa concluída.</p></article><article class="detail"><h3>Explicar</h3><p>Comunicar o motivo, os limites e as decisões de forma direta.</p></article></div></section>
+<section class="wrap section" id="skills"><p class="eyebrow"><span></span> SKILLS / CODEX</p><h2>Protocolos de trabalho.</h2><div class="project-grid">{card("01 / COGNITION", "Metacognition", "Um ciclo de cinco etapas para engenharia de software: contexto, limites, planejamento, revisão crítica e consolidação.", ["Markdown", "AI", "Workflow"], "/jarvis/metacognition/", "Ler e baixar skill")}</div></section>
 <section class="wrap section" id="jarvis-prompt"><p class="eyebrow"><span></span> PROMPT / VERSÃO PÚBLICA</p><h2>Prompt do meu JARVIS.</h2><p class="section-copy">O texto que já estava publicado no site, preservado abaixo para leitura e cópia.</p>{code_block("public-jarvis-template", PROMPT, "JARVIS.md")}</section>
 <section class="wrap section"><div class="callout"><p class="eyebrow"><span></span> PROJETOS EM COLABORAÇÃO</p><h2>Neon Haze 2049.</h2><p>O desktop, o terminal e o editor foram trabalhados com o Jarvis. Os códigos e os respectivos testes estão nos repositórios públicos.</p><div class="actions">{link("/setup/","Desktop")}{link("/dotfiles/","Dotfiles")}{link("/neovim/","Neovim")}</div></div></section>'''
+
+
+METACOGNITION_SOURCE = (ROOT / "downloads/metacognition.md").read_text()
+METACOGNITION = page_title("LAB / JARVIS / 01", "Metacognition.", "Protocolo cognitivo em Markdown para orientar o trabalho de agentes de programação: recuperar contexto, respeitar limites, planejar, verificar e consolidar aprendizados.", '<a class="button primary" href="/downloads/metacognition.md" download>Baixar metacognition.md <span aria-hidden="true">↓</span></a>' + link("/jarvis/", "Voltar ao JARVIS")) + f'''
+<section class="wrap section tight"><p class="eyebrow"><span></span> COGNITIVE CYCLE</p><h2>Cinco etapas.</h2><div class="details-grid">
+<article class="detail"><h3>01 / Introspection &amp; Memory</h3><p>Consultar decisões anteriores, preferências e erros relevantes.</p></article>
+<article class="detail"><h3>02 / Boundary Analysis</h3><p>Conferir ferramentas e permissões disponíveis antes de agir.</p></article>
+<article class="detail"><h3>03 / Explicit Planning</h3><p>Definir um plano curto para mudanças complexas.</p></article>
+<article class="detail"><h3>04 / Self-Evaluation</h3><p>Executar testes e linters, revisar casos de borda e regras do projeto.</p></article>
+<article class="detail"><h3>05 / Consolidation</h3><p>Registrar aprendizados objetivos quando houver memória persistente disponível.</p></article>
+</div></section>
+<section class="wrap section skill-source" id="source"><p class="eyebrow"><span></span> SOURCE / MARKDOWN</p><h2>Arquivo original.</h2><p class="section-copy">Conteúdo em inglês, preservado para leitura, cópia e download. A disponibilidade de memória, ferramentas e permissões depende do agente e do ambiente utilizado.</p>{code_block("metacognition-source", METACOGNITION_SOURCE, "metacognition.md")}</section>
+<section class="wrap section related"><h2>Mais do JARVIS.</h2><div class="actions">{link("/jarvis/#jarvis-prompt", "Prompt público")}{link("/jarvis/#skills", "Skills")}</div></section>'''
 
 
 PAGES = {
@@ -195,6 +210,7 @@ PAGES = {
     "dotfiles/": ("Dotfiles Neon Haze", "Configuração original Zsh, Starship, tmux e Fastfetch; instruções de instalação, backup e atalhos.", DOTFILES),
     "neovim/": ("Neovim IDE", "Configuração NvChad com LSP, autocomplete, Treesitter, diagnósticos, depuração e atalhos de IDE.", NEOVIM),
     "jarvis/": ("JARVIS", "O prompt público de JARVIS de joaostack, com foco em verificação, testes e engenharia de software.", JARVIS),
+    "jarvis/metacognition/": ("Metacognition", "Protocolo cognitivo de agentes de código: memória, limites, planejamento, testes e consolidação. Markdown original para download.", METACOGNITION),
 }
 
 

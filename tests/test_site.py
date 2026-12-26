@@ -10,7 +10,7 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = "https://joaostack.github.io"
 PAGES = ["index.html", "projetos/index.html", "setup/index.html", "dotfiles/index.html",
-         "neovim/index.html", "jarvis/index.html", "404.html"]
+         "neovim/index.html", "jarvis/index.html", "jarvis/metacognition/index.html", "404.html"]
 
 
 class Page(HTMLParser):
@@ -34,7 +34,7 @@ class Page(HTMLParser):
             self.ids.add(attrs["id"])
         if tag == "h1":
             self.h1_count += 1
-        if attrs.get("aria-current") == "page":
+        if attrs.get("aria-current") in {"page", "location"}:
             self.current += 1
         for k in ("href", "src"):
             if k in attrs:
@@ -109,6 +109,18 @@ class SiteTests(unittest.TestCase):
         self.assertIn(escape(original), rendered)
         self.assertIn("jarvis-prompt", Page(ROOT/"index.html").ids)
         self.assertIn("jarvis-prompt", Page(ROOT/"jarvis/index.html").ids)
+
+    def test_metacognition_source(self):
+        from html import escape
+        original = (ROOT/"downloads/metacognition.md").read_text().strip()
+        page = ROOT/"jarvis/metacognition/index.html"
+        rendered = page.read_text()
+        self.assertTrue(original.startswith("# Identity and Cognitive Protocol"))
+        self.assertIn(escape(original), rendered)
+        self.assertIn('data-copy="metacognition-source"', rendered)
+        self.assertIn('href="/downloads/metacognition.md" download', rendered)
+        self.assertIn("/jarvis/metacognition/", Page(ROOT/"jarvis/index.html").links)
+        self.assertIn("/jarvis/metacognition/", Page(ROOT/"index.html").links)
 
     def test_assets_size(self):
         self.assertLess((ROOT/"img/neon-haze.jpg").stat().st_size, 500000)
