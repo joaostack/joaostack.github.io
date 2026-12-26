@@ -1,0 +1,4 @@
+interface:
+  display_name: "Prompt Engineer"
+  short_description: "Crie, revise e teste prompts com critérios verificáveis"
+  default_prompt: "Use $prompt-engineer para revisar meu prompt, preservar a voz e testar as mudanças em casos difíceis."

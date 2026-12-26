@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = "https://joaostack.github.io"
 PAGES = ["index.html", "projetos/index.html", "setup/index.html", "dotfiles/index.html",
          "neovim/index.html", "jarvis/index.html", "jarvis/metacognition/index.html",
-         "jarvis/escrita-humana/index.html", "404.html"]
+         "jarvis/escrita-humana/index.html", "jarvis/prompt-engineer/index.html", "404.html"]
 
 
 class Page(HTMLParser):
@@ -139,6 +139,20 @@ class SiteTests(unittest.TestCase):
         self.assertIn('href="/downloads/escrita-humana.txt" download="SKILL.md"', rendered)
         for path in ("index.html", "jarvis/index.html"):
             self.assertIn("/jarvis/escrita-humana/", Page(ROOT/path).links)
+
+    def test_prompt_engineer_skill(self):
+        from html import escape
+        source = (ROOT/"content/prompt-engineer/SKILL.md").read_text()
+        download = (ROOT/"downloads/prompt-engineer.txt").read_text()
+        header, body = download.split("\n---\n", 1)
+        self.assertEqual(header, "---\nlayout: null")
+        self.assertEqual(body, source)
+        rendered = (ROOT/"jarvis/prompt-engineer/index.html").read_text()
+        self.assertIn(f'<code id="prompt-engineer-source">{escape(source.strip())}</code>', rendered)
+        self.assertIn('data-copy="prompt-engineer-source"', rendered)
+        self.assertIn('href="/downloads/prompt-engineer.txt" download="SKILL.md"', rendered)
+        for path in ("index.html", "jarvis/index.html"):
+            self.assertIn("/jarvis/prompt-engineer/", Page(ROOT/path).links)
 
     def test_assets_size(self):
         self.assertLess((ROOT/"img/neon-haze.jpg").stat().st_size, 500000)
