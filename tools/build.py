@@ -191,7 +191,7 @@ JARVIS = page_title("LAB / ASSISTENTE", "JARVIS.", "Meu prompt público para col
 
 
 METACOGNITION_SOURCE = (ROOT / "downloads/metacognition.md").read_text()
-METACOGNITION = page_title("LAB / JARVIS / 01", "Metacognition.", "Protocolo cognitivo em Markdown para orientar o trabalho de agentes de programação: recuperar contexto, respeitar limites, planejar, verificar e consolidar aprendizados.", '<a class="button primary" href="/downloads/metacognition.md" download>Baixar metacognition.md <span aria-hidden="true">↓</span></a>' + link("/jarvis/", "Voltar ao JARVIS")) + f'''
+METACOGNITION = page_title("LAB / JARVIS / 01", "Metacognition.", "Protocolo cognitivo em Markdown para orientar o trabalho de agentes de programação: recuperar contexto, respeitar limites, planejar, verificar e consolidar aprendizados.", '<a class="button primary" href="/downloads/metacognition.md" download="SKILL.md">Baixar SKILL.md <span aria-hidden="true">↓</span></a>' + link("/jarvis/", "Voltar ao JARVIS")) + f'''
 <section class="wrap section tight"><p class="eyebrow"><span></span> COGNITIVE CYCLE</p><h2>Cinco etapas.</h2><div class="details-grid">
 <article class="detail"><h3>01 / Introspection &amp; Memory</h3><p>Consultar decisões anteriores, preferências e erros relevantes.</p></article>
 <article class="detail"><h3>02 / Boundary Analysis</h3><p>Conferir ferramentas e permissões disponíveis antes de agir.</p></article>
@@ -199,7 +199,7 @@ METACOGNITION = page_title("LAB / JARVIS / 01", "Metacognition.", "Protocolo cog
 <article class="detail"><h3>04 / Self-Evaluation</h3><p>Executar testes e linters, revisar casos de borda e regras do projeto.</p></article>
 <article class="detail"><h3>05 / Consolidation</h3><p>Registrar aprendizados objetivos quando houver memória persistente disponível.</p></article>
 </div></section>
-<section class="wrap section skill-source" id="source"><p class="eyebrow"><span></span> SOURCE / MARKDOWN</p><h2>Arquivo original.</h2><p class="section-copy">Conteúdo em inglês, preservado para leitura, cópia e download. A disponibilidade de memória, ferramentas e permissões depende do agente e do ambiente utilizado.</p>{code_block("metacognition-source", METACOGNITION_SOURCE, "metacognition.md")}</section>
+<section class="wrap section skill-source" id="source"><p class="eyebrow"><span></span> SOURCE / MARKDOWN</p><h2>Arquivo original.</h2><p class="section-copy">Para instalar no Codex, salve o arquivo em <code>~/.codex/skills/metacognition/SKILL.md</code>. A disponibilidade de memória, ferramentas e permissões depende do agente e do ambiente utilizado.</p>{code_block("metacognition-source", METACOGNITION_SOURCE, "SKILL.md")}</section>
 <section class="wrap section related"><h2>Mais do JARVIS.</h2><div class="actions">{link("/jarvis/#jarvis-prompt", "Prompt público")}{link("/jarvis/#skills", "Skills")}</div></section>'''
 
 

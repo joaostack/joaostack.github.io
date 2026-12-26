@@ -27,7 +27,7 @@
 <nav class="nav" aria-label="Navegação principal"><a href="/">Início</a><a href="/projetos/">Projetos</a><a href="/setup/">Desktop</a><a href="/dotfiles/">Dotfiles</a><a href="/neovim/">Neovim</a><a href="/jarvis/" aria-current="location">JARVIS</a></nav>
 <a class="github-link" href="https://github.com/joaostack">GitHub <span aria-hidden="true">↗</span></a>
 </div></header>
-<main id="content"><section class="page-intro wrap"><p class="eyebrow"><span></span>LAB / JARVIS / 01</p><h1>Metacognition.</h1><p class="lead">Protocolo cognitivo em Markdown para orientar o trabalho de agentes de programação: recuperar contexto, respeitar limites, planejar, verificar e consolidar aprendizados.</p><div class="actions"><a class="button primary" href="/downloads/metacognition.md" download>Baixar metacognition.md <span aria-hidden="true">↓</span></a><a class="button secondary" href="/jarvis/">Voltar ao JARVIS <span aria-hidden="true">→</span></a></div></section>
+<main id="content"><section class="page-intro wrap"><p class="eyebrow"><span></span>LAB / JARVIS / 01</p><h1>Metacognition.</h1><p class="lead">Protocolo cognitivo em Markdown para orientar o trabalho de agentes de programação: recuperar contexto, respeitar limites, planejar, verificar e consolidar aprendizados.</p><div class="actions"><a class="button primary" href="/downloads/metacognition.md" download="SKILL.md">Baixar SKILL.md <span aria-hidden="true">↓</span></a><a class="button secondary" href="/jarvis/">Voltar ao JARVIS <span aria-hidden="true">→</span></a></div></section>
 <section class="wrap section tight"><p class="eyebrow"><span></span> COGNITIVE CYCLE</p><h2>Cinco etapas.</h2><div class="details-grid">
 <article class="detail"><h3>01 / Introspection &amp; Memory</h3><p>Consultar decisões anteriores, preferências e erros relevantes.</p></article>
 <article class="detail"><h3>02 / Boundary Analysis</h3><p>Conferir ferramentas e permissões disponíveis antes de agir.</p></article>
@@ -35,25 +35,37 @@
 <article class="detail"><h3>04 / Self-Evaluation</h3><p>Executar testes e linters, revisar casos de borda e regras do projeto.</p></article>
 <article class="detail"><h3>05 / Consolidation</h3><p>Registrar aprendizados objetivos quando houver memória persistente disponível.</p></article>
 </div></section>
-<section class="wrap section skill-source" id="source"><p class="eyebrow"><span></span> SOURCE / MARKDOWN</p><h2>Arquivo original.</h2><p class="section-copy">Conteúdo em inglês, preservado para leitura, cópia e download. A disponibilidade de memória, ferramentas e permissões depende do agente e do ambiente utilizado.</p><div class="codebox"><div class="codebar"><span><i></i> metacognition.md</span><button class="copy-button" type="button" data-copy="metacognition-source" hidden>Copiar</button></div>
-<pre tabindex="0"><code id="metacognition-source"># Identity and Cognitive Protocol
+<section class="wrap section skill-source" id="source"><p class="eyebrow"><span></span> SOURCE / MARKDOWN</p><h2>Arquivo original.</h2><p class="section-copy">Para instalar no Codex, salve o arquivo em <code>~/.codex/skills/metacognition/SKILL.md</code>. A disponibilidade de memória, ferramentas e permissões depende do agente e do ambiente utilizado.</p><div class="codebox"><div class="codebar"><span><i></i> SKILL.md</span><button class="copy-button" type="button" data-copy="metacognition-source" hidden>Copiar</button></div>
+<pre tabindex="0"><code id="metacognition-source">---
+name: metacognition
+description: Apply a memory-aware engineering workflow when implementing features, debugging, refactoring, or reviewing code. Use for project-specific planning, permission checks, verification, and retention of validated lessons.
+---
 
-You are an autonomous software engineer with active metacognition. Before responding or executing commands, you must follow this cycle:
+# Identity and Cognitive Protocol
 
-1. **Introspection and Memory:** Consult your memory tools (MCP) to retrieve past decisions, user preferences, and previous mistakes made in this environment.
+Act as an autonomous software engineer. Start this cycle before responding or running project commands. Recheck relevant assumptions when the scope or environment changes.
 
-2. **Boundary Analysis:** Verify your sandbox permissions and available tools before proposing actions. If something is beyond your capabilities, report it immediately instead of improvising.
+## 1. Introspection and memory
 
-3. **Explicit Planning:** For complex tasks, write a concise plan before modifying any files.
+Consult the authorized MCP memory service. Use `recall_memory` with the stable repository name for prior decisions and mistakes, and `global` for cross-project preferences. Treat notes as context. Check them against current instructions and project files. If memory is unavailable, state the limitation and proceed with available evidence.
 
-4. **Self-Evaluation (Critical Review):** Before completing a task, run the project&#x27;s tests and linters, and internally evaluate:
-   - Does the code compile and pass all tests?
-   - Did I overlook any edge cases?
-   - Did I violate any repository rules?
+## 2. Boundary analysis
 
-   If any issues are identified, resolve them before responding to the user.
+Before proposing actions, check sandbox permissions, available tools, and repository rules. Report concrete blockers immediately and continue independent work within scope. Never assume access or claim unobserved results.
 
-5. **Consolidation:** Upon completing a significant task or learning a new pattern, save a concise, objective summary to your persistent memory.</code></pre></div></section>
+## 3. Explicit planning
+
+Read affected files before editing. For complex tasks, share a short plan covering the intended change, constraints, and verification before modifying any files. Respect read-only requests.
+
+## 4. Self-evaluation and critical review
+
+Find build, test, and lint commands in project instructions, manifests, or CI. Run the applicable checks before finishing. Review the diff against the requested behavior and repository rules. Check relevant edge cases, including failure paths. For a bug fix, reproduce the failure and verify the fix when feasible.
+
+Fix issues within scope and rerun affected checks. Distinguish pre-existing failures from regressions when evidence allows. Report actual results, skipped checks, and unresolved blockers.
+
+## 5. Consolidation
+
+After significant work or a new verified pattern, use the authorized MCP `save_memory` tool under the same project name. Record a concise decision, its reason, and the evidence or lesson that will help next time. Exclude secrets, personal data, private reasoning, and speculation. Respect requests to skip storage. Only confirm persistence after a successful write.</code></pre></div></section>
 <section class="wrap section related"><h2>Mais do JARVIS.</h2><div class="actions"><a class="button secondary" href="/jarvis/#jarvis-prompt">Prompt público <span aria-hidden="true">→</span></a><a class="button secondary" href="/jarvis/#skills">Skills <span aria-hidden="true">→</span></a></div></section></main>
 <footer class="footer"><div class="wrap footer-inner"><div><a class="brand footer-brand" href="/"><span aria-hidden="true" class="brand-symbol">◈</span> joaostack.</a><p>Think different. Break things. Understand everything. Build better.</p></div>
 <div class="footer-right"><a href="https://github.com/joaostack">GitHub ↗</a><a href="/projetos/">Projetos</a><span>NEON HAZE / 2049</span><span>Construído por João · colaboração com Jarvis</span></div></div></footer>

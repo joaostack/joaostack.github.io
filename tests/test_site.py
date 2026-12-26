@@ -115,10 +115,13 @@ class SiteTests(unittest.TestCase):
         original = (ROOT/"downloads/metacognition.md").read_text().strip()
         page = ROOT/"jarvis/metacognition/index.html"
         rendered = page.read_text()
-        self.assertTrue(original.startswith("# Identity and Cognitive Protocol"))
+        header, body = original.split("\n---\n", 1)
+        self.assertTrue(header.startswith("---\nname: metacognition\n"))
+        self.assertRegex(header, r"(?m)^description: \S")
+        self.assertTrue(body.lstrip().startswith("# Identity and Cognitive Protocol"))
         self.assertIn(escape(original), rendered)
         self.assertIn('data-copy="metacognition-source"', rendered)
-        self.assertIn('href="/downloads/metacognition.md" download', rendered)
+        self.assertIn('href="/downloads/metacognition.md" download="SKILL.md"', rendered)
         self.assertIn("/jarvis/metacognition/", Page(ROOT/"jarvis/index.html").links)
         self.assertIn("/jarvis/metacognition/", Page(ROOT/"index.html").links)
 

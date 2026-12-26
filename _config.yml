@@ -9,3 +9,4 @@ exclude:
   - memory/
   - install/index.md
   - styles.css
+  - downloads/metacognition.md
