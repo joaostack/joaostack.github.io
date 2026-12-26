@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neovim IDE | joaostack</title>
+<meta name="description" content="Configuração NvChad com LSP, autocomplete, Treesitter, diagnósticos, depuração e atalhos de IDE.">
+<meta name="theme-color" content="#100d08">
+<link rel="canonical" href="https://joaostack.github.io/neovim/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="joaostack">
+<meta property="og:title" content="Neovim IDE | joaostack">
+<meta property="og:description" content="Configuração NvChad com LSP, autocomplete, Treesitter, diagnósticos, depuração e atalhos de IDE.">
+<meta property="og:url" content="https://joaostack.github.io/neovim/">
+<meta property="og:image" content="https://joaostack.github.io/img/neon-haze.jpg">
+<meta property="og:image:alt" content="Neon Haze 2049, uma cidade noir futurista com horizonte âmbar e neon ciano">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<script src="/script.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Pular para o conteúdo</a>
+<header class="header"><div class="wrap header-inner">
+<a class="brand" href="/" aria-label="joaostack, início"><span class="brand-symbol" aria-hidden="true">◈</span><span>joaostack<span class="brand-dot">.</span></span></a>
+<nav class="nav" aria-label="Navegação principal"><a href="/">Início</a><a href="/projetos/">Projetos</a><a href="/setup/">Desktop</a><a href="/dotfiles/">Dotfiles</a><a href="/neovim/" aria-current="page">Neovim</a><a href="/jarvis/">JARVIS</a></nav>
+<a class="github-link" href="https://github.com/joaostack">GitHub <span aria-hidden="true">↗</span></a>
+</div></header>
+<main id="content"><section class="page-intro wrap"><p class="eyebrow"><span></span>NEON HAZE / 03 / EDITOR</p><h1>Neovim IDE.</h1><p class="lead">NvChad com uma experiência próxima do VS Code. O esquema Base46 bearded-arc e a transparência foram preservados; os componentes de interface receberam detalhes Noir.</p><div class="actions"><a class="button primary" href="https://github.com/joaostack/joaostack-nvim">Repositório <span aria-hidden="true">↗</span></a></div></section>
+<section class="wrap showcase"><div class="editor-preview"><div class="terminal-line"><span class="dot amber"></span><span class="dot cyan"></span><span class="dot pink"></span><span>NEOVIM · exemplo ilustrativo</span></div><div class="editor-body"><aside class="editor-explorer"><b>EXPLORER</b><span>▾ project</span><span>  ▸ lua</span><span>  ▸ tests</span><span class="cyan-text">  · main.py</span><span>  · README.md</span></aside><div class="editor-main"><div class="editor-tab">main.py <span>×</span></div><pre><span class="muted">1  </span><span class="pink-text">def</span> <span class="cyan-text">greet</span>(name: <span class="amber-text">str</span>) -> <span class="amber-text">str</span>:
+<span class="muted">2  </span>    <span class="pink-text">return</span> <span class="green-text">f"Hello, {name}"</span>
+<span class="muted">3  </span>
+<span class="muted">4  </span>print(greet(<span class="green-text">"Neon Haze"</span>))</pre><div class="editor-diagnostics"><span class="cyan-text">● LSP attached</span> · Python · Treesitter</div></div></div><div class="editor-status"><span>NORMAL</span><span>main · main.py</span><span>UTF-8 · python · 4:1</span></div></div></section>
+<section class="wrap section"><p class="eyebrow"><span></span> IDE WORKFLOW</p><h2>Um editor modular.</h2><div class="details-grid">
+<article class="detail"><h3>Autocomplete &amp; snippets</h3><p>nvim-cmp, LuaSnip e friendly-snippets com fontes LSP, buffer, caminhos e snippets.</p></article>
+<article class="detail"><h3>Diagnóstico e sintaxe</h3><p>Mason, nvim-lspconfig, Treesitter, Conform e painel Trouble.</p></article>
+<article class="detail"><h3>Navegação &amp; interface</h3><p>Telescope, nvim-tree, lualine, bufferline, Flash e terminal integrado.</p></article>
+<article class="detail"><h3>Git &amp; produtividade</h3><p>Diffview, todo-comments, nvim-surround e Undotree para revisão e edição.</p></article>
+<article class="detail"><h3>Depuração Python</h3><p>nvim-dap, DAP UI e debugpy; breakpoints, inspect e execução passo a passo.</p></article>
+<article class="detail"><h3>Verificação real</h3><p>Testes headless de parsing e LSP Python, TypeScript e JSON, além de sessão de debug real com breakpoint.</p></article>
+</div></section>
+<section class="wrap section split"><div><p class="eyebrow"><span></span> INSTALAÇÃO</p><h2>Por onde começar.</h2><p class="section-copy">Neovim 0.12+; o setup foi testado na 0.13. Faça backup da configuração existente antes de clonar para <code>~/.config/nvim</code>. Abra o Neovim e rode os comandos de instalação dos plugins e ferramentas.</p></div><div class="codebox"><div class="codebar"><span><i></i> terminal / comandos Neovim</span><button class="copy-button" type="button" data-copy="install-neovim" hidden>Copiar</button></div>
+<pre tabindex="0"><code id="install-neovim">git clone https://github.com/joaostack/joaostack-nvim ~/.config/nvim
+nvim
+
+:Lazy install
+:MasonInstallAll
+:TSInstallAll</code></pre></div></section>
+<section class="wrap section"><p class="eyebrow"><span></span> KEYMAPS</p><h2>Atalhos de IDE.</h2><div class="table-wrap"><table><thead><tr><th>Atalho</th><th>Função</th></tr></thead><tbody><tr><td><kbd>Ctrl+S</kbd> / <kbd>Ctrl+B</kbd></td><td>Salvar / explorer</td></tr><tr><td><kbd>Ctrl+P</kbd> / <kbd>Space fw</kbd></td><td>Arquivos / busca global</td></tr><tr><td><kbd>Space tt</kbd></td><td>Terminal integrado</td></tr><tr><td><kbd>gd</kbd> / <kbd>F2</kbd></td><td>Definição / renomear</td></tr><tr><td><kbd>Space ca</kbd> / <kbd>Space cf</kbd></td><td>Code action / formatar</td></tr><tr><td><kbd>Space cd</kbd> / <kbd>Space gd</kbd></td><td>Diagnósticos / Git diff</td></tr><tr><td><kbd>F9</kbd> / <kbd>F5</kbd></td><td>Breakpoint / iniciar depuração</td></tr></tbody></table></div><p class="section-copy">O repositório documenta todos os atalhos, as dependências e os testes.</p><a class="button secondary" href="https://github.com/joaostack/joaostack-nvim/blob/main/README.md">README completo <span aria-hidden="true">↗</span></a></section></main>
+<footer class="footer"><div class="wrap footer-inner"><div><a class="brand footer-brand" href="/"><span aria-hidden="true" class="brand-symbol">◈</span> joaostack.</a><p>Think different. Break things. Understand everything. Build better.</p></div>
+<div class="footer-right"><a href="https://github.com/joaostack">GitHub ↗</a><a href="/projetos/">Projetos</a><span>NEON HAZE / 2049</span><span>Construído por João · colaboração com Jarvis</span></div></div></footer>
+<div class="sr-only" id="copy-status" role="status" aria-live="polite"></div>
+</body></html>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dotfiles Neon Haze | joaostack</title>
+<meta name="description" content="Configuração original Zsh, Starship, tmux e Fastfetch; instruções de instalação, backup e atalhos.">
+<meta name="theme-color" content="#100d08">
+<link rel="canonical" href="https://joaostack.github.io/dotfiles/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="joaostack">
+<meta property="og:title" content="Dotfiles Neon Haze | joaostack">
+<meta property="og:description" content="Configuração original Zsh, Starship, tmux e Fastfetch; instruções de instalação, backup e atalhos.">
+<meta property="og:url" content="https://joaostack.github.io/dotfiles/">
+<meta property="og:image" content="https://joaostack.github.io/img/neon-haze.jpg">
+<meta property="og:image:alt" content="Neon Haze 2049, uma cidade noir futurista com horizonte âmbar e neon ciano">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<script src="/script.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Pular para o conteúdo</a>
+<header class="header"><div class="wrap header-inner">
+<a class="brand" href="/" aria-label="joaostack, início"><span class="brand-symbol" aria-hidden="true">◈</span><span>joaostack<span class="brand-dot">.</span></span></a>
+<nav class="nav" aria-label="Navegação principal"><a href="/">Início</a><a href="/projetos/">Projetos</a><a href="/setup/">Desktop</a><a href="/dotfiles/" aria-current="page">Dotfiles</a><a href="/neovim/">Neovim</a><a href="/jarvis/">JARVIS</a></nav>
+<a class="github-link" href="https://github.com/joaostack">GitHub <span aria-hidden="true">↗</span></a>
+</div></header>
+<main id="content"><section class="page-intro wrap"><p class="eyebrow"><span></span>NEON HAZE / 02 / TERMINAL</p><h1>Dotfiles.</h1><p class="lead">Meu terminal como uma interface própria: Oh My Zsh, Starship, tmux e Fastfetch, com configuração limpa e backup automático.</p><div class="actions"><a class="button primary" href="https://github.com/joaostack/dotfiles">Repositório <span aria-hidden="true">↗</span></a></div></section>
+<section class="wrap showcase"><div class="terminal-preview"><div class="terminal-line"><span class="dot amber"></span><span class="dot cyan"></span><span class="dot pink"></span><span>NEON HAZE · exemplo do prompt</span></div><div class="terminal-content"><pre><span class="muted">╭─</span> <span class="amber-text">◈ NEON</span> <span class="cyan-text">~/projects/dotfiles</span> <span class="amber-text">git:main</span>
+<span class="muted">╰─</span> <span class="amber-text">❯</span> fastfetch
+
+<span class="cyan-text">╭──────────────────────────╮</span>    <span class="amber-text">◈ 01 / SYSTEM</span>
+<span class="cyan-text">│  ◈ N E O N   H A Z E ◈   │</span>    OS       Fedora Linux
+<span class="cyan-text">│         2 0 4 9          │</span>    Shell    Zsh
+<span class="cyan-text">│         ▒▓████▓▒         │</span>    <span class="pink-text">◈ 02 / SESSION</span>
+<span class="cyan-text">│      ▄▄ ╔╩╗ ▄▄▄ ▄▄       │</span>    Desktop  GNOME
+<span class="cyan-text">│     ██▓█║▓║██▓█▓██▓█     │</span>    <span class="amber-text">◈ 03 / HARDWARE</span>
+<span class="cyan-text">╰──────────────────────────╯</span>    RAM      <span class="cyan-text">[■■····]</span></pre><p class="preview-note">Representação ilustrativa; o HUD real detecta o sistema em tempo de execução.</p></div><div class="tmux-preview"><span>◈ neon-haze</span><span>1 zsh · 2 nvim</span><span>20:49</span></div></div></section>
+<section class="wrap section"><p class="eyebrow"><span></span> FERRAMENTAS</p><h2>Feito para o terminal.</h2><div class="details-grid">
+<article class="detail"><h3>Zsh + Oh My Zsh</h3><p>Plugins existentes, integração NVM, busca FZF, histórico e aliases com eza.</p></article>
+<article class="detail"><h3>Starship</h3><p>Prompt em duas linhas, caminho ciano, Git âmbar, duração e linguagens detectadas por projeto.</p></article>
+<article class="detail"><h3>tmux</h3><p>Barra de status Noir, painel ativo âmbar, atalhos de panes e cópia Wayland quando disponível.</p></article>
+<article class="detail"><h3>Fastfetch</h3><p>Logo urbano original, seções de sistema, sessão e hardware, barras de RAM e disco. Sem IP, hostname ou caminhos de discos externos por padrão.</p></article>
+</div></section>
+<section class="wrap section split"><div><p class="eyebrow"><span></span> AUTOINSTALL</p><h2>Configuração idempotente.</h2><p class="section-copy">O instalador instala dependências que faltam no Fedora e faz backup dos arquivos anteriores. Use <code>--config-only</code> se as ferramentas já estiverem instaladas.</p><p>Ao terminar, abra um terminal novo e execute <code>fastfetch</code>.</p></div><div class="codebox"><div class="codebar"><span><i></i> terminal</span><button class="copy-button" type="button" data-copy="install-dotfiles" hidden>Copiar</button></div>
+<pre tabindex="0"><code id="install-dotfiles">git clone https://github.com/joaostack/dotfiles.git
+cd dotfiles
+bash install.sh --dry-run
+bash install.sh</code></pre></div></section>
+<section class="wrap section"><p class="eyebrow"><span></span> ATALHOS DO SHELL / TMUX</p><h2>Referência rápida.</h2><div class="table-wrap"><table><thead><tr><th>Atalho</th><th>Função</th></tr></thead><tbody><tr><td><kbd>Ctrl+R</kbd></td><td>Histórico fuzzy</td></tr><tr><td><kbd>Ctrl+T</kbd></td><td>Selecionar arquivo com FZF</td></tr><tr><td><kbd>Alt+C</kbd></td><td>Selecionar diretório</td></tr><tr><td><code>ll</code> / <code>la</code> / <code>lt</code></td><td>Listagens e árvore com eza</td></tr><tr><td><kbd>Ctrl+B</kbd>, <kbd>|</kbd> / <kbd>-</kbd></td><td>Dividir panes no tmux</td></tr><tr><td><kbd>Ctrl+B</kbd>, <kbd>h/j/k/l</kbd></td><td>Navegar panes</td></tr><tr><td><kbd>Ctrl+B</kbd>, <kbd>r</kbd></td><td>Recarregar tmux</td></tr></tbody></table></div></section>
+<section class="wrap section related"><h2>O mesmo visual no editor.</h2><div class="actions"><a class="button secondary" href="/neovim/">Ver Neovim IDE <span aria-hidden="true">→</span></a><a class="button secondary" href="https://github.com/joaostack/dotfiles/blob/main/README.md">Documentação completa <span aria-hidden="true">↗</span></a></div></section></main>
+<footer class="footer"><div class="wrap footer-inner"><div><a class="brand footer-brand" href="/"><span aria-hidden="true" class="brand-symbol">◈</span> joaostack.</a><p>Think different. Break things. Understand everything. Build better.</p></div>
+<div class="footer-right"><a href="https://github.com/joaostack">GitHub ↗</a><a href="/projetos/">Projetos</a><span>NEON HAZE / 2049</span><span>Construído por João · colaboração com Jarvis</span></div></div></footer>
+<div class="sr-only" id="copy-status" role="status" aria-live="polite"></div>
+</body></html>

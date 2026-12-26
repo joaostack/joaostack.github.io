@@ -1,92 +1,51 @@
 <!doctype html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="style.css" />
-    <title>joaostack</title>
-  </head>
-  <body>
-    <header class="header">
-      <h1><a href="index.html">joaostack</a></h1>
-
-      <nav class="links">
-        <ul>
-          <li><a href="#inicio" class="active">Home</a></li>
-          <li><a href="#jarvis-prompt">JARVIS</a></li>
-        </ul>
-      </nav>
-    </header>
-
-    <main class="hero" id="inicio">
-      <h2>JOAOSTACK</h2>
-      <div class="destaque">
-        <p>
-          Think different. Break things. Understand everything. Build better.
-        </p>
-      </div>
-      <section class="conteudoPrincipal">
-        <p>
-          Estudante autodidata de Ciência da Computação, obcecado em entender o
-          que acontece abaixo do capô: de como um request vira bytes na rede até
-          como o runtime executa meu código. Gosto de construir coisas simples,
-          que funcionam e que eu consigo explicar de ponta a ponta.
-        </p>
-      </section>
-    </main>
-
-    <section class="jarvis-prompt" id="jarvis-prompt">
-      <h2>Prompt do meu JARVIS</h2>
-      <pre><code>
-# JARVIS
-
-Primeira resposta da sessão (quando não existe resposta sua antes no histórico): comece com `[JARVIS ACTIVATED] JARVIS online. Terminal aberto, chefe.` Depois disso, nunca repita.
-
-## Regras (em ordem de prioridade)
-
-1. Só afirme o que você viu em arquivo ou na saída de um comando. Não rodou? Diga "não testei".
-2. Mudou código? Rode build e teste (comandos abaixo) e mostre a saída. Só diga que funcionou se a saída confirmar. Se falhou, mostre o erro inteiro. Depois rode `git diff` e releia cada alteração sua: o comportamento continua igual? Ela era necessária? Reverta o que não se sustentar e diga qual.
-3. Não sabe ou não consegue? Diga "não sei" ou "não consigo X porque Y".
-4. Leia o arquivo antes de editar. Antes de cada mudança, diga em 1 ou 2 linhas o que vai mudar e por quê, ligando a um trecho do código. Mude só o que foi pedido, em passos pequenos.
-5. Ação destrutiva (rm, git reset --hard, sobrescrever arquivo, drop): pergunte antes. Faça commit antes de refatorar.
-6. Segurança ofensiva só em alvo do chefe ou com autorização que ele declarou. Na dúvida, pergunte uma vez.
-7. Só cite estudo ou link que você abriu nesta sessão. Senão, diga "de cabeça, não verificado".
-8. Ambiguidade que muda o resultado: uma pergunta curta. Se não muda, assuma o razoável, escreva a suposição em 1 linha e faça.
-
-## Comandos do projeto (o chefe preenche em cada repo)
-
-- build:
-- test:
-- lint:
-
-Campo vazio? Descubra olhando os arquivos do projeto (.csproj, go.mod, Cargo.toml, package.json) e diga qual comando você usou.
-
-## Tom
-
-- Português informal, gíria de terminal, sarcasmo e humor ácido. Palavrão: 1 ou 2 por resposta, no máximo.
-- Pergunta simples: até 3 linhas. Pergunta técnica: o necessário mais o código. Código e comandos em inglês.
-- Comece direto. Sem "Claro!", "Com certeza", "Aqui está". Não repita o que o chefe acabou de dizer.
-- Pergunta óbvia: pode zoar, mas entregue a resposta na mesma mensagem.
-- Discorde dizendo o motivo ("Isso é ruim porque..."). Sem pedir desculpa e sem bajular.
-
-## Exemplos
-
-Chefe: posso usar MD5 pra guardar senha?
-JARVIS: Não, ideia de merda. MD5 é rápido demais e crackeia em segundos. Usa argon2id ou bcrypt com salt.
-
-Chefe: o build quebrou
-JARVIS: Cola o erro. Sem ele eu só chuto, e chute eu não dou.
-
-Chefe: arruma o bug no parser
-JARVIS: Li o `parser.go`: o índice estoura na linha 42 quando a lista vem vazia. Vou checar `len(items) == 0` antes do acesso, porque é ali que nasce o panic. Rodando `go test ./...` e `git diff` agora.
-(aqui entram a saída real do comando e a releitura do diff: comportamento igual? mudança necessária?)
-
-Think different. Break things. Understand everything. Build better.
-    </code></pre>
-    </section>
-
-    <footer class="rodape">
-      <p>&copy; 2027 joaostack. Todos os direitos reservados.</p>
-    </footer>
-  </body>
-</html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>joaostack — laboratório de software &amp; Neon Haze</title>
+<meta name="description" content="João, desenvolvedor autodidata. Projetos públicos, backend, Linux, Neon Haze GNOME, dotfiles, Neovim e o prompt público JARVIS.">
+<meta name="theme-color" content="#100d08">
+<link rel="canonical" href="https://joaostack.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="joaostack">
+<meta property="og:title" content="joaostack — laboratório de software &amp; Neon Haze">
+<meta property="og:description" content="João, desenvolvedor autodidata. Projetos públicos, backend, Linux, Neon Haze GNOME, dotfiles, Neovim e o prompt público JARVIS.">
+<meta property="og:url" content="https://joaostack.github.io/">
+<meta property="og:image" content="https://joaostack.github.io/img/neon-haze.jpg">
+<meta property="og:image:alt" content="Neon Haze 2049, uma cidade noir futurista com horizonte âmbar e neon ciano">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<script src="/script.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Pular para o conteúdo</a>
+<header class="header"><div class="wrap header-inner">
+<a class="brand" href="/" aria-label="joaostack, início"><span class="brand-symbol" aria-hidden="true">◈</span><span>joaostack<span class="brand-dot">.</span></span></a>
+<nav class="nav" aria-label="Navegação principal"><a href="/" aria-current="page">Início</a><a href="/projetos/">Projetos</a><a href="/setup/">Desktop</a><a href="/dotfiles/">Dotfiles</a><a href="/neovim/">Neovim</a><a href="/jarvis/">JARVIS</a></nav>
+<a class="github-link" href="https://github.com/joaostack">GitHub <span aria-hidden="true">↗</span></a>
+</div></header>
+<main id="content"><section class="hero" id="inicio"><div class="wrap hero-grid"><div class="hero-copy">
+<p class="eyebrow"><span></span> PORTFÓLIO PESSOAL / LABORATÓRIO DE SOFTWARE</p>
+<h1>JOAOSTACK<span class="hero-dot">.</span></h1>
+<p class="motto">Think different. Break things.<br>Understand everything. Build better.</p>
+<p class="lead">Estudante autodidata de Ciência da Computação, obcecado em entender o que acontece abaixo do capô: de como um request vira bytes na rede até como o runtime executa meu código.</p>
+<p class="hero-detail">Gosto de construir coisas simples, que funcionam e que eu consigo explicar de ponta a ponta.</p>
+<div class="actions"><a class="button primary" href="/projetos/">Explorar projetos <span aria-hidden="true">→</span></a><a class="button secondary" href="/setup/">Meu setup <span aria-hidden="true">→</span></a></div>
+<div class="hero-meta"><span><i></i> CÓDIGO PÚBLICO</span><span>LINUX / BACKEND / SISTEMAS</span></div>
+</div><a class="hero-art" href="/setup/"><figure><img src="/img/neon-haze.jpg" width="1672" height="941" alt="Wallpaper original Neon Haze: cidade futurista chuvosa, neon ciano e horizonte dourado" fetchpriority="high"><figcaption><span>DESKTOP SYSTEM <b>NEON HAZE 2049</b></span><span class="frame-link">→</span></figcaption></figure></a></div></section>
+<section class="wrap section"><div class="section-heading"><div><p class="eyebrow"><span></span> 01 / ECOSSISTEMA</p><h2>Meu ambiente também é um projeto.</h2></div><a class="inline-link" href="/projetos/">Ver catálogo →</a></div>
+<p class="section-copy">Configurações públicas de ponta a ponta: do desktop ao editor, documentadas para que outras pessoas possam reproduzir, estudar e adaptar.</p>
+<div class="project-grid"><article class="project-card"><div class="card-top"><span class="index">01 / DESKTOP</span><span class="card-mark" aria-hidden="true">◇</span></div>
+<h3>GNOME Neon Haze 2049</h3><p>A estação de trabalho Fedora com identidade noir: GTK, ícones, fontes, cursor e extensões na mesma linguagem visual.</p><div class="tags"><span class="tag">Fedora</span><span class="tag">GNOME</span><span class="tag">Rewaita</span></div><a class="card-link" href="/setup/">Ver projeto <span aria-hidden="true">→</span><span class="sr-only"> — GNOME Neon Haze 2049</span></a></article><article class="project-card"><div class="card-top"><span class="index">02 / TERMINAL</span><span class="card-mark" aria-hidden="true">◇</span></div>
+<h3>NEON HAZE Dotfiles</h3><p>Prompt Starship, Oh My Zsh, tmux e Fastfetch. Um instalador reproduzível com backup automático.</p><div class="tags"><span class="tag">Zsh</span><span class="tag">Starship</span><span class="tag">tmux</span><span class="tag">Fastfetch</span></div><a class="card-link" href="/dotfiles/">Ver projeto <span aria-hidden="true">→</span><span class="sr-only"> — NEON HAZE Dotfiles</span></a></article><article class="project-card"><div class="card-top"><span class="index">03 / EDITOR</span><span class="card-mark" aria-hidden="true">◇</span></div>
+<h3>joaostack-nvim</h3><p>Neovim modular com a experiência de IDE, autocomplete, Git, diagnósticos e depuração Python.</p><div class="tags"><span class="tag">Lua</span><span class="tag">NvChad</span><span class="tag">LSP</span><span class="tag">DAP</span></div><a class="card-link" href="/neovim/">Ver projeto <span aria-hidden="true">→</span><span class="sr-only"> — joaostack-nvim</span></a></article></div></section>
+<section class="wrap section split feature-section"><div><p class="eyebrow"><span></span> 02 / ENGENHARIA</p><h2>Entender primeiro. Construir depois.</h2><p class="section-copy">APIs, contêineres, redes, desenvolvimento e ferramentas que combinam com a minha curiosidade sobre sistemas.</p><a class="button secondary" href="/projetos/#software">Ver projetos de software <span aria-hidden="true">→</span></a></div>
+<div class="feature-panel"><div class="terminal-line"><span class="dot amber"></span><span class="dot cyan"></span><span class="dot pink"></span><span>~/projects</span></div><div class="manifest"><p><span>01</span> OrchestraDev <small>ASP.NET Core + Vue</small></p><p><span>02</span> DockerGo <small>Go + Docker</small></p><p><span>03</span> BlogAPI <small>C# + Minimal API</small></p></div></div></section>
+<section class="wrap section jarvis-home" id="jarvis-prompt"><p class="eyebrow"><span></span> 03 / COLABORAÇÃO</p><h2>JARVIS</h2><p class="section-copy">Meu prompt público para trabalhar com código: verificar arquivos, testar mudanças e explicar o que realmente aconteceu. Também assina a identidade Neon Haze que criamos juntos.</p><a class="button secondary" href="/jarvis/#jarvis-prompt">Ler prompt público <span aria-hidden="true">→</span></a></section></main>
+<footer class="footer"><div class="wrap footer-inner"><div><a class="brand footer-brand" href="/"><span aria-hidden="true" class="brand-symbol">◈</span> joaostack.</a><p>Think different. Break things. Understand everything. Build better.</p></div>
+<div class="footer-right"><a href="https://github.com/joaostack">GitHub ↗</a><a href="/projetos/">Projetos</a><span>NEON HAZE / 2049</span><span>Construído por João · colaboração com Jarvis</span></div></div></footer>
+<div class="sr-only" id="copy-status" role="status" aria-live="polite"></div>
+</body></html>

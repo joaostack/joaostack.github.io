@@ -1,7 +1,11 @@
-title: JARVIS — guia simples do OpenClaw
-description: Um guia simples, em português, para instalar o OpenClaw e configurar o JARVIS.
+title: joaostack — Neon Haze
+description: Portfólio de software, Neon Haze 2049, dotfiles, Neovim e JARVIS.
 exclude:
   - README.md
+  - tools/
+  - tests/
+  - content/
   - Jarvis/
   - memory/
   - install/index.md
+  - styles.css

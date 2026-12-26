@@ -1,43 +1,55 @@
-# JARVIS — guia simples do OpenClaw
+# joaostack · Neon Haze 2049
 
-Site estático em português para ajudar pessoas iniciantes a instalar o OpenClaw e configurar um assistente pessoal inspirado no JARVIS.
+Portfólio pessoal em português, com a identidade Blade Runner / Noir original
+do site e o ecossistema de configurações desenvolvido com Jarvis (OpenAI).
 
-🌐 **Publicado em:** [joaostack.github.io](https://joaostack.github.io)
+**Site:** https://joaostack.github.io/
 
-## O site
+## Páginas
 
-A página inicial reúne o conteúdo público do projeto em um só lugar:
+- `/` — apresentação, manifesto e projetos em destaque.
+- `/projetos/` — catálogo dos projetos públicos de software e configurações.
+- `/setup/` — GNOME Neon Haze 2049, paleta, componentes e instalador.
+- `/dotfiles/` — Zsh, Starship, tmux, Fastfetch e atalhos.
+- `/neovim/` — configuração modular de IDE, instalação e comandos.
+- `/jarvis/` — prompt público original, preservado para leitura e cópia.
+- `/404.html` — página de erro com navegação.
 
-- instalação para Windows, macOS e Linux;
-- escolha de modelo e configuração segura de chaves;
-- personalidade e arquivos de workspace;
-- integrações como Webchat, Telegram, GitHub e MQTT;
-- proxy/9router como opção avançada;
-- dúvidas e verificações rápidas.
+O site é HTML, CSS e JavaScript estático, sem dependências de runtime ou
+analytics. Mantém a paleta âmbar/escura e o fundo geométrico do site anterior,
+incluindo a imagem original do desktop Neon Haze nos destaques.
 
-O visual e os textos são feitos para leitura simples, em telas grandes ou no celular. A página não usa frameworks nem dependências de build.
+## Desenvolvimento
 
-## Arquivos
+A estrutura de todas as páginas é gerada pelo script Python (biblioteca padrão).
+O GitHub Pages recebe os HTMLs prontos: nenhum build é necessário na hospedagem.
 
-```text
-.
-├── index.html       # Página única do site
-├── styles.css       # Layout responsivo e identidade visual
-├── script.js        # Menu móvel, abas de sistema e botões de copiar
-├── favicon.svg      # Ícone do site
-├── _config.yml      # Configuração do GitHub Pages/Jekyll
-└── install/
-    └── index.html   # Redireciona links antigos para a instalação na página inicial
+```bash
+python3 tools/build.py
+python3 tools/build.py --check
+python3 -m unittest discover -s tests -v
+node --check script.js
+node --test tests/copy.test.js
+python3 -m http.server 8000
 ```
 
-As notas de manutenção e documentos de referência em `Jarvis/`, `memory/` e `install/index.md` são mantidos no repositório, mas excluídos da publicação do GitHub Pages. O conteúdo relevante foi resumido na página inicial; detalhes privados do ambiente não são publicados.
+Abra http://127.0.0.1:8000/. Edite os conteúdos e componentes em
+`tools/build.py`, o prompt público em `content/jarvis-prompt.txt` e o design
+compartilhado em `style.css`. O antigo `styles.css` foi mantido no histórico
+do projeto, mas não é carregado pelo site.
 
-## Manutenção
+O sitemap.xml, robots.txt, links canônicos e metadados Open Graph são gerados
+junto com as páginas. O objetivo é manter o site simples, acessível e responsivo.
 
-Edite `index.html`, `styles.css` e `script.js`. O GitHub Pages publica o conteúdo após o push para a branch configurada no repositório. Para testar localmente, abra `index.html` no navegador ou use um servidor estático.
+## Repositórios destacados
 
-## Fontes oficiais
+- [GNOME Neon Haze 2049](https://github.com/joaostack/gnome-neon-haze-2049)
+- [Dotfiles Neon Haze](https://github.com/joaostack/dotfiles)
+- [joaostack-nvim](https://github.com/joaostack/joaostack-nvim)
+- [OrchestraDev](https://github.com/joaostack/OrchestraDev)
+- [DockerGo](https://github.com/joaostack/DockerGo)
+- [BlogAPI](https://github.com/joaostack/BlogAPI)
 
-- [Documentação do OpenClaw](https://docs.openclaw.ai/)
-- [Instalação do OpenClaw](https://docs.openclaw.ai/install)
-- [Repositório do OpenClaw](https://github.com/openclaw/openclaw)
+Fonte Space Grotesk distribuída sob a SIL Open Font License, com licença
+original em `fonts/OFL.txt`. Wallpaper Neon Haze criado em colaboração
+com Jarvis e disponibilizado anteriormente no repositório do desktop.
