@@ -103,7 +103,7 @@ HOME = f'''<section class="hero" id="inicio"><div class="wrap hero-grid"><div cl
 <div class="project-grid">{setup_cards()}</div></section>
 <section class="wrap section split feature-section"><div><p class="eyebrow"><span></span> 02 / ENGENHARIA</p><h2>Entender primeiro. Construir depois.</h2><p class="section-copy">APIs, contêineres, redes, desenvolvimento e ferramentas que combinam com a minha curiosidade sobre sistemas.</p>{link("/projetos/#software", "Ver projetos de software")}</div>
 <div class="feature-panel"><div class="terminal-line"><span class="dot amber"></span><span class="dot cyan"></span><span class="dot pink"></span><span>~/projects</span></div><div class="manifest"><p><span>01</span> OrchestraDev <small>ASP.NET Core + Vue</small></p><p><span>02</span> DockerGo <small>Go + Docker</small></p><p><span>03</span> BlogAPI <small>C# + Minimal API</small></p></div></div></section>
-<section class="wrap section jarvis-home" id="jarvis-prompt"><p class="eyebrow"><span></span> 03 / COLABORAÇÃO</p><h2>JARVIS</h2><p class="section-copy">Meu prompt público para trabalhar com código: verificar arquivos, testar mudanças e explicar o que realmente aconteceu. Também assina a identidade Neon Haze que criamos juntos.</p><div class="actions">{link("/jarvis/#jarvis-prompt", "Ler prompt público")}{link("/jarvis/metacognition/", "Skill Metacognition")}{link("/jarvis/escrita-humana/", "Skill Escrita Humana")}{link("/jarvis/prompt-engineer/", "Skill Prompt Engineer")}</div></section>'''
+<section class="wrap section jarvis-home" id="jarvis-prompt"><p class="eyebrow"><span></span> 03 / COLABORAÇÃO</p><h2>JARVIS</h2><p class="section-copy">Meu prompt público para trabalhar com código: verificar arquivos, testar mudanças e explicar o que realmente aconteceu. Também assina a identidade Neon Haze que criamos juntos.</p><div class="actions">{link("/jarvis/#jarvis-prompt", "Ler prompt público")}{link("/jarvis/metacognition/", "Skill Metacognition")}{link("/jarvis/escrita-humana/", "Skill Escrita Humana")}{link("/jarvis/prompt-engineer/", "Skill Prompt Engineer")}{link("/jarvis/reprompter/", "Skill Reprompter")}</div></section>'''
 
 
 PROJECTS = page_title("CATÁLOGO / OPEN SOURCE", "Projetos.", "Uma seleção dos meus repositórios públicos, com documentação das configurações que construí e dos projetos de software em que trabalho.", link("https://github.com/joaostack?tab=repositories", "Todos no GitHub", True)) + f'''
@@ -185,7 +185,7 @@ nvim
 PROMPT = (ROOT / "content/jarvis-prompt.txt").read_text()
 JARVIS = page_title("LAB / ASSISTENTE", "JARVIS.", "Meu prompt público para colaborar com um assistente de programação: ler antes de editar, conferir o que foi executado e não inventar resultados.") + f'''
 <section class="wrap section tight"><div class="details-grid"><article class="detail"><h3>Verificar</h3><p>Resultados ligados ao código e às saídas reais das ferramentas.</p></article><article class="detail"><h3>Testar</h3><p>Testes e revisão das alterações antes de declarar uma tarefa concluída.</p></article><article class="detail"><h3>Explicar</h3><p>Comunicar o motivo, os limites e as decisões de forma direta.</p></article></div></section>
-<section class="wrap section" id="skills"><p class="eyebrow"><span></span> SKILLS / CODEX</p><h2>Protocolos de trabalho.</h2><div class="project-grid">{card("01 / COGNITION", "Metacognition", "Como o JARVIS protege alterações locais, consulta a memória do projeto e verifica o resultado.", ["Markdown", "AI", "Workflow"], "/jarvis/metacognition/", "Ler e baixar skill")}{card("02 / ESCRITA", "Escrita Humana", "Para escrever e revisar em português e inglês sem perder a voz de quem assina o texto.", ["PT-BR", "EN", "Markdown"], "/jarvis/escrita-humana/", "Ler e baixar skill")}{card("03 / PROMPTS", "Prompt Engineer", "Compare duas versões do mesmo prompt e veja qual delas identifica uma falha no log.", ["Codex", "Avaliação"], "/jarvis/prompt-engineer/", "Ler e baixar skill")}</div></section>
+<section class="wrap section" id="skills"><p class="eyebrow"><span></span> SKILLS / CODEX</p><h2>Protocolos de trabalho.</h2><div class="project-grid">{card("01 / COGNITION", "Metacognition", "Como o JARVIS protege alterações locais, consulta a memória do projeto e verifica o resultado.", ["Markdown", "AI", "Workflow"], "/jarvis/metacognition/", "Ler e baixar skill")}{card("02 / ESCRITA", "Escrita Humana", "Para escrever e revisar em português e inglês sem perder a voz de quem assina o texto.", ["PT-BR", "EN", "Markdown"], "/jarvis/escrita-humana/", "Ler e baixar skill")}{card("03 / PROMPTS", "Prompt Engineer", "Compare duas versões do mesmo prompt e veja qual delas identifica uma falha no log.", ["Codex", "Avaliação"], "/jarvis/prompt-engineer/", "Ler e baixar skill")}{card("04 / PROMPTS", "Reprompter", "Prepare um pedido para colar em outro chat. A tarefa fica para o próximo assistente.", ["Codex", "/prompt"], "/jarvis/reprompter/", "Ler e baixar skill")}</div></section>
 <section class="wrap section" id="jarvis-prompt"><p class="eyebrow"><span></span> PROMPT / VERSÃO PÚBLICA</p><h2>Prompt do meu JARVIS.</h2><p class="section-copy">O texto que já estava publicado no site, preservado abaixo para leitura e cópia.</p>{code_block("public-jarvis-template", PROMPT, "JARVIS.md")}</section>
 <section class="wrap section"><div class="callout"><p class="eyebrow"><span></span> PROJETOS EM COLABORAÇÃO</p><h2>Neon Haze 2049.</h2><p>O desktop, o terminal e o editor foram trabalhados com o Jarvis. Os códigos e os respectivos testes estão nos repositórios públicos.</p><div class="actions">{link("/setup/","Desktop")}{link("/dotfiles/","Dotfiles")}{link("/neovim/","Neovim")}</div></div></section>'''
 
@@ -240,6 +240,23 @@ ENGINEER = page_title(
 {code_block("prompt-engineer-source", ENGINEER_SOURCE, "SKILL.md")}</section>
 <section class="wrap section related"><h2>Mais do JARVIS.</h2><div class="actions">{link("/jarvis/#skills", "Skills")}{link("/jarvis/metacognition/", "Metacognition")}{link("/jarvis/escrita-humana/", "Escrita Humana")}</div></section>'''
 
+REPROMPTER_SOURCE = (ROOT / "content/reprompter/SKILL.md").read_text()
+REPROMPTER = page_title(
+    "LAB / JARVIS / 04", "Reprompter.",
+    "Transforme um pedido curto em um prompt pronto para colar em outro chat. A skill entrega o texto revisado e indica o que precisou assumir.",
+    '<a class="button primary" href="/downloads/reprompter.txt" download="SKILL.md">Baixar SKILL.md <span aria-hidden="true">↓</span></a>' + link("#source", "Ler instruções")
+) + f'''
+<section class="wrap section tight"><p class="eyebrow"><span></span> EXEMPLOS / PEDIDOS</p><h2>Quando usar a Reprompter?</h2>
+<div class="details-grid">
+<article class="detail"><h3>Começar com /prompt</h3><p>“/prompt crie um jogo estilo GTA” vira um pedido para criar um primeiro protótipo jogável, com uma missão de entrega em uma cidade original.</p></article>
+<article class="detail"><h3>Revisar um rascunho</h3><p>“Melhora esse prompt: faz um e-mail cobrando um cliente.” A skill prepara a instrução e deixa campos para nome, valor e vencimento.</p></article>
+<article class="detail"><h3>Pedir a tarefa diretamente</h3><p>“Crie um script que renomeia fotos por data.” A Reprompter fica de fora. O assistente pode escrever o script.</p></article>
+</div></section>
+<section class="wrap section skill-source" id="source"><p class="eyebrow"><span></span> CODEX / MARKDOWN</p><h2>Como usar.</h2>
+<p class="section-copy">Salve o arquivo em <code>~/.codex/skills/reprompter/SKILL.md</code>. Experimente pedir “Use $reprompter para criar um prompt sobre meu jogo”. O prefixo <code>/prompt</code> é uma convenção de texto da skill e depende de o chat encaminhar a mensagem ao modelo.</p>
+{code_block("reprompter-source", REPROMPTER_SOURCE, "SKILL.md")}</section>
+<section class="wrap section related"><h2>Mais do JARVIS.</h2><div class="actions">{link("/jarvis/#skills", "Skills")}{link("/jarvis/prompt-engineer/", "Prompt Engineer")}</div></section>'''
+
 PAGES = {
     "": ("Início", "João, desenvolvedor autodidata. Projetos públicos, backend, Linux, Neon Haze GNOME, dotfiles, Neovim e o prompt público JARVIS.", HOME),
     "projetos/": ("Projetos", "Catálogo de repositórios públicos de software e das configurações Neon Haze 2049 de joaostack.", PROJECTS),
@@ -250,6 +267,7 @@ PAGES = {
     "jarvis/metacognition/": ("Metacognition", "Protocolo cognitivo de agentes de código: memória, limites, planejamento, testes e consolidação. Markdown original para download.", METACOGNITION),
     "jarvis/escrita-humana/": ("Escrita Humana", "Skill para escrever e revisar em PT-BR e inglês com a voz do autor. Veja o exemplo e baixe o SKILL.md para o Codex.", WRITING),
     "jarvis/prompt-engineer/": ("Prompt Engineer", "Revise prompts no Codex e compare resultados com casos de teste. Leia o exemplo e baixe o SKILL.md.", ENGINEER),
+    "jarvis/reprompter/": ("Reprompter", "Crie e revise prompts para outro chat. Veja exemplos de uso da Reprompter e baixe o SKILL.md para o Codex.", REPROMPTER),
 }
 
 
@@ -257,6 +275,7 @@ def build(check=False):
     # Jekyll consumes the first YAML block. Keep the skill's own header in the body.
     files = {"downloads/escrita-humana.txt": "---\nlayout: null\n---\n" + WRITING_SOURCE}
     files["downloads/prompt-engineer.txt"] = "---\nlayout: null\n---\n" + ENGINEER_SOURCE
+    files["downloads/reprompter.txt"] = "---\nlayout: null\n---\n" + REPROMPTER_SOURCE
     for slug, (title, desc, content) in PAGES.items():
         files[slug + "index.html"] = shell(slug, title, desc, content)
     not_found = page_title("404 / SIGNAL LOST", "Página não encontrada.", "O endereço pode ter mudado. Volte ao início ou explore os projetos.", link("/", "Voltar ao início", True))
