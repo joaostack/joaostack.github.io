@@ -1,0 +1,4 @@
+interface:
+  display_name: "Escrita Humana"
+  short_description: "Escreva e revise em PT-BR e inglês com a voz do autor"
+  default_prompt: "Use $escrita-humana para revisar este texto mantendo minha voz e sinalizando fatos sem fonte."

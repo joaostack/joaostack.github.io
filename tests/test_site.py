@@ -10,7 +10,8 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = "https://joaostack.github.io"
 PAGES = ["index.html", "projetos/index.html", "setup/index.html", "dotfiles/index.html",
-         "neovim/index.html", "jarvis/index.html", "jarvis/metacognition/index.html", "404.html"]
+         "neovim/index.html", "jarvis/index.html", "jarvis/metacognition/index.html",
+         "jarvis/escrita-humana/index.html", "404.html"]
 
 
 class Page(HTMLParser):
@@ -124,6 +125,17 @@ class SiteTests(unittest.TestCase):
         self.assertIn('href="/downloads/metacognition.md" download="SKILL.md"', rendered)
         self.assertIn("/jarvis/metacognition/", Page(ROOT/"jarvis/index.html").links)
         self.assertIn("/jarvis/metacognition/", Page(ROOT/"index.html").links)
+
+    def test_writing_skill(self):
+        from html import escape
+        source = (ROOT/"content/escrita-humana/SKILL.md").read_text()
+        self.assertEqual((ROOT/"downloads/escrita-humana.txt").read_text(), source)
+        rendered = (ROOT/"jarvis/escrita-humana/index.html").read_text()
+        self.assertIn(f'<code id="escrita-humana-source">{escape(source.strip())}</code>', rendered)
+        self.assertIn('data-copy="escrita-humana-source"', rendered)
+        self.assertIn('href="/downloads/escrita-humana.txt" download="SKILL.md"', rendered)
+        for path in ("index.html", "jarvis/index.html"):
+            self.assertIn("/jarvis/escrita-humana/", Page(ROOT/path).links)
 
     def test_assets_size(self):
         self.assertLess((ROOT/"img/neon-haze.jpg").stat().st_size, 500000)
